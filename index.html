@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Furo Seguro</title>
+<meta name="description" content="Plano de furo para perfuração direcional de fibra ótica: ticket 811, redes existentes, perfil do furo e guia por voz. Português e espanhol.">
+<meta name="theme-color" content="#16191d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Furo Seguro">
+<style>
+/* Plano: ferramenta de campo, lida ao sol e com luva. Uma coluna, tipos grandes, estado sempre em forma + cor.
+   Laranja APWA (telecom/fibra) é o acento; verde/âmbar/vermelho são só semânticos. */
+:root{
+  --bg:#f1f3f0; --surface:#ffffff; --ink:#16191d; --muted:#57606a; --line:#d3d8d4; --accent:#d9480f;
+  --ok:#1b7f45; --warn:#a86400; --bad:#c21f1f; --okbg:#e3f4e9; --warnbg:#fff1d6; --badbg:#fde4e4;
+  --display:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1214; --surface:#1a1e21; --ink:#eef0ee; --muted:#a2abb3; --line:#30363b; --accent:#ff8a47;
+  --ok:#4cc882; --warn:#f2b63c; --bad:#ff7b7b; --okbg:#12301f; --warnbg:#3a2c0b; --badbg:#3d1616; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1214; --surface:#1a1e21; --ink:#eef0ee; --muted:#a2abb3; --line:#30363b; --accent:#ff8a47;
+  --ok:#4cc882; --warn:#f2b63c; --bad:#ff7b7b; --okbg:#12301f; --warnbg:#3a2c0b; --badbg:#3d1616; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.4 var(--body);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:.01em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+#app{height:100%;display:flex;flex-direction:column}
+header{background:#16191d;color:#fff;padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:6px}
+.hrow{display:flex;align-items:center;gap:8px;min-width:0}
+.brand{font:700 22px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;flex:1 1 0;min-width:0;line-height:1.05}
+.brand b{color:#ff8a47}
+.seg{display:flex;border:2px solid #4a5158;border-radius:10px;overflow:hidden}
+.seg{flex:0 0 auto}
+.seg button{background:transparent;border:0;color:#cfd4d8;min-width:48px;min-height:48px;padding:0 8px;font-weight:700}
+.seg button[aria-pressed="true"]{background:#ff8a47;color:#16191d}
+.hbtn{background:transparent;border:2px solid #4a5158;border-radius:10px;color:#cfd4d8;min-width:60px;min-height:48px;font-weight:700;padding:0 8px;flex:0 0 auto}
+.hbtn[aria-pressed="true"]{border-color:#ff8a47;color:#fff}
+#jobsel{flex:1;min-width:0;min-height:48px;border-radius:10px;border:2px solid #4a5158;background:#23282d;color:#fff;padding:0 10px;font-weight:600}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px calc(16px + env(safe-area-inset-right)) 40px calc(16px + env(safe-area-inset-left))}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+nav{background:var(--surface);border-top:1px solid var(--line);display:flex;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+nav button{flex:1;min-width:0;background:none;border:0;border-top:4px solid transparent;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 13px/1 var(--body);color:var(--muted)}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current="page"]{color:var(--accent);border-top-color:var(--accent)}
+nav .dot{position:absolute;margin:-30px 0 0 26px;width:10px;height:10px;border-radius:50%;background:var(--bad)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.card>h2{font-size:22px;text-transform:uppercase;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--muted);min-width:0}
+label.f input,label.f select,label.f textarea{min-height:50px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:18px;font-weight:600;color:var(--ink);width:100%}
+label.f textarea{min-height:90px}
+.btn{min-height:52px;border-radius:12px;border:2px solid var(--ink);background:var(--surface);padding:8px 14px;font-weight:700;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#16191d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.pri{color:#16191d}}
+.btn.ghost{border-color:var(--line)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn.sm{min-height:48px;min-width:48px;font-size:15px;padding:6px 10px}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+.row>.btn.sm{flex:1 1 84px}
+.pill{text-transform:none;letter-spacing:0;font-family:var(--body);display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)} .pill.warn{background:var(--warnbg);color:var(--warn)} .pill.bad{background:var(--badbg);color:var(--bad)} .pill.n{background:var(--bg);color:var(--muted)}
+.gate{border-radius:14px;padding:16px;border:3px solid;display:flex;flex-direction:column;gap:10px}
+.gate.ok{border-color:var(--ok);background:var(--okbg)} .gate.bad{border-color:var(--bad);background:var(--badbg)}
+.gate h2{font-size:30px;text-transform:uppercase}
+.gate.ok h2{color:var(--ok)} .gate.bad h2{color:var(--bad)}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.chk li button{all:unset;display:flex;gap:10px;align-items:center;min-height:48px;flex:1;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.chk .m{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.chk .m.ok{background:var(--ok)} .chk .m.bad{background:var(--bad)} .chk .m.warn{background:var(--warn)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.item{border:1px solid var(--line);border-left:8px solid var(--c,var(--line));border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.item .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.item .ttl{font-weight:700;font-size:18px}
+.item .meta{color:var(--muted);font-size:15px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);border:1px solid rgba(0,0,0,.25);vertical-align:-1px}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.st3 button{min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;line-height:1.1}
+.st3 button[aria-pressed="true"].ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.st3 button[aria-pressed="true"].bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.note{background:var(--warnbg);color:var(--ink);border-left:6px solid var(--warn);border-radius:8px;padding:10px 12px;font-size:15px}
+.note.info{background:var(--bg);border-left-color:var(--muted)}
+.profwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.profwrap svg{display:block}
+.profwrap text{font:600 11px var(--body);fill:var(--muted)}
+table.rods{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}
+table.rods th,table.rods td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+table.rods th{font-size:13px;color:var(--muted);text-transform:uppercase}
+table.rods td:first-child,table.rods th:first-child{text-align:left}
+table.rods tr.cur td{background:var(--warnbg);font-weight:700}
+table.rods tr.done td{color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.big{font:700 64px/1 var(--display);font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{border:2px solid var(--line);border-radius:12px;padding:10px}
+.kpi small{display:block;color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase}
+.kpi b{font:700 clamp(30px,10.5vw,40px)/1.05 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;display:block}
+.alert{border-radius:12px;padding:12px;font-weight:700;font-size:18px;border:3px solid}
+.alert.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.alert.warn{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.alert.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.drillbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drillbtns .btn{min-height:76px;font-size:21px}
+.drillbtns .wide{grid-column:1/-1}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.photo{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;max-width:100%}
+.photo div{padding:6px 8px;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:14px 8px;font-size:16px}
+a{color:var(--accent);font-weight:700;display:inline-flex;align-items:center;min-height:48px;min-width:48px;align-self:flex-start}
+.srcrow{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}
+.srcrow:last-child{border-bottom:0}
+.srcrow .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.tick{flex:0 0 48px;height:48px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font-size:22px;font-weight:800;color:var(--ok)}
+.tick[aria-pressed="true"]{border-color:var(--ok);background:var(--okbg)}
+.res{font-size:15px;background:var(--bg);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+
+nav #mic{flex:0 0 68px;height:68px;min-height:0;margin:-16px 4px 0;border-radius:50%;border:4px solid var(--surface);background:#16191d;color:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;align-self:flex-start}
+nav #mic svg{width:30px;height:30px}
+nav #mic[aria-pressed="true"]{background:var(--bad);animation:pulse 1.4s infinite}
+nav #mic.talk{background:#a86400;animation:none}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(194,31,31,.25)}}
+#heard{background:#16191d;color:#fff;padding:10px calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));font-size:17px;display:none;border-top:1px solid #3a4046;border-bottom:4px solid #ff8a47}
+#heard.show{display:block}
+#heard.bad{border-bottom-color:#ff6b6b}
+#heard small{display:block;color:#ffb98a;font-weight:700;font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16191d;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;z-index:40;display:none;max-width:90%;text-align:center}
+#toast.show{display:block}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:none;align-items:flex-end;justify-content:center}
+#sheet.show{display:flex}
+#sheet form{background:var(--surface);width:100%;max-width:680px;max-height:92%;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px}
+#sheet form>*{flex-shrink:0}
+#sheet h2{font-size:24px;text-transform:uppercase}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.types button{min-height:56px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.1}
+.types button[aria-pressed="true"]{border-color:var(--ink);background:var(--bg)}
+@media (max-width:380px){.grid2{grid-template-columns:1fr}}
+@media (orientation:landscape) and (max-height:480px){header{flex-direction:row;align-items:center}nav button{min-height:50px;flex-direction:row;gap:6px}nav #mic{flex-basis:52px;height:52px;margin-top:-4px}.hrow{flex:1 1 0}.hrow:first-child{flex:0 0 auto}#toast{bottom:70px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="hrow">
+      <div class="brand">Furo <b>Seguro</b></div>
+      <div class="seg" role="group" aria-label="Idioma"><button type="button" data-act="lang" data-v="pt" id="lang-pt">PT</button><button type="button" data-act="lang" data-v="es" id="lang-es">ES</button></div>
+      <button type="button" class="hbtn" data-act="mute" id="mute"></button>
+    </div>
+    <div class="hrow"><select id="jobsel" aria-label="Obra"></select>
+      <div class="seg" role="group" aria-label="Unidade"><button type="button" data-act="unit" data-v="ft" id="unit-ft">ft</button><button type="button" data-act="unit" data-v="m" id="unit-m">m</button></div></div>
+  </header>
+  <div id="heard" aria-live="polite"></div>
+  <main id="main"><div class="wrap" id="view"></div></main>
+  <nav id="nav" aria-label="Seções"></nav>
+</div>
+<div id="toast" role="status"></div>
+<div id="sheet"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="imp" accept="application/json,.json" hidden>
+
+<script>
+'use strict';
+/* ================= Estado ================= */
+const KEY='furoseguro.v1', FT_M=0.3048;
+let S={lang:'pt',unit:'ft',mute:false,tab:'obra',cur:null,jobs:[]};
+const $=id=>document.getElementById(id);
+const L=(pt,es)=>S.lang==='es'?es:pt;
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.jobs))S=Object.assign(S,o)}}catch(e){}}
+const job=()=>S.jobs.find(j=>j.id===S.cur)||null;
+function newJob(name){return{id:uid(),name:name||'',addr:'',lat:null,lon:null,ticket:{num:'',date:''},members:[],utils:[],
+  bore:{len:100,depth:4,pin:16,pout:16,rod:10,reamer:4,clear:24,cover:36,maxdp:8},ctrl:[],log:[],notes:[],photos:[],curRod:0,src:{},res:{},started:false,train:false}}
+
+/* ================= Tipos de rede (cores APWA) ================= */
+const TYPES={
+  elec:{c:'#d62828',pt:'Elétrica',es:'Eléctrica'},
+  gas:{c:'#f2c200',pt:'Gás / óleo',es:'Gas / petróleo'},
+  tele:{c:'#f08c00',pt:'Telecom / fibra',es:'Telecom / fibra'},
+  agua:{c:'#1c7ed6',pt:'Água potável',es:'Agua potable'},
+  reuso:{c:'#9c36b5',pt:'Reúso / irrigação',es:'Reúso / riego'},
+  esgoto:{c:'#2f9e44',pt:'Esgoto / drenagem',es:'Alcantarillado / drenaje'},
+  outro:{c:'#868e96',pt:'Não identificada',es:'No identificada'}};
+const tname=k=>(TYPES[k]||TYPES.outro)[S.lang==='es'?'es':'pt'];
+const SAY={elec:['rede elétrica','red eléctrica'],gas:['rede de gás','red de gas'],tele:['rede de telecom','red de telecom'],agua:['rede de água','red de agua'],reuso:['rede de reúso','red de reúso'],esgoto:['rede de esgoto','red de alcantarillado'],outro:['rede não identificada','red no identificada']};
+const sname=k=>(SAY[k]||SAY.outro)[S.lang==='es'?1:0];
+const SRC={m811:['Marca do 811','Marca del 811'],pub:['Mapa público','Mapa público'],sond:['Sondagem (exposta)','Sondeo (expuesta)'],asb:['As-built / projeto','As-built / proyecto'],vis:['Indício visual','Indicio visual'],voz:['Ditado por voz','Dictado por voz']};
+
+/* ================= Unidades ================= */
+const num=v=>{if(typeof v==='number')return v;const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
+const dec=(n,d)=>n.toFixed(d).replace('.',',');
+function fmtD(ft){if(ft==null)return '—';if(S.unit==='m')return dec(ft*FT_M,2)+' m';const neg=ft<0;let t=Math.round(Math.abs(ft)*12);const f=Math.floor(t/12),i=t%12;return (neg?'−':'')+f+'′'+(i?' '+i+'″':'')}
+function fmtS(ft){if(ft==null)return '—';return S.unit==='m'?dec(ft*FT_M,1)+' m':dec(ft,Math.abs(ft-Math.round(ft))<.05?0:1)+' ft'}
+function fmtI(inch){if(inch==null)return '—';return S.unit==='m'?dec(inch*2.54,0)+' cm':dec(inch,inch%1?1:0)+'″'}
+const fmtP=p=>{const a=Math.round(Math.abs(p));return a===0?'0%':(p<0?'↓ ':'↑ ')+a+'%'};
+const uS=()=>S.unit==='m'?'m':'ft', uI=()=>S.unit==='m'?'cm':'in';
+const toFt=v=>{const n=num(v);return n==null?null:(S.unit==='m'?n/FT_M:n)};
+const toIn=v=>{const n=num(v);return n==null?null:(S.unit==='m'?n/2.54:n)};
+const inS=ft=>ft==null?'':String(+(S.unit==='m'?ft*FT_M:ft).toFixed(2)).replace('.',',');
+const inI=i=>i==null?'':String(+(S.unit==='m'?i*2.54:i).toFixed(1)).replace('.',',');
+function sayLen(ft){ // texto falado
+  if(S.unit==='m'){return dec(ft*FT_M,2)+' '+L('metros','metros')}
+  let t=Math.round(Math.abs(ft)*12);const f=Math.floor(t/12),i=t%12;
+  const p=f+' '+L(f===1?'pé':'pés',f===1?'pie':'pies');
+  return i?p+L(' e ',' y ')+i+' '+L(i===1?'polegada':'polegadas',i===1?'pulgada':'pulgadas'):p}
+
+/* ================= Geometria do furo ================= */
+function rawPts(j){const b=j.bore,Ln=b.len,D=b.depth,pi=Math.max(1,b.pin)/100,po=Math.max(1,b.pout)/100,a=D/pi,c=D/po;let p;
+  if(a+c>=Ln){const s=Ln*po/(pi+po);p=[[0,0],[s,s*pi],[Ln,0]]}else p=[[0,0],[a,D],[Ln-c,D],[Ln,0]];
+  const ct=(j.ctrl||[]).filter(q=>q.st>0&&q.st<Ln).map(q=>[q.st,q.depth]).sort((x,y)=>x[0]-y[0]);
+  if(ct.length){const f=ct[0],l=ct[ct.length-1];
+    // mantém o vértice do plano-base só se houver espaço para a transição na inclinação de entrada/saída
+    const pre=p.filter(q=>q[0]>0&&q[0]<f[0]&&f[0]-q[0]>=Math.abs(f[1]-q[1])/pi+.01),pos=p.filter(q=>q[0]<Ln&&q[0]>l[0]&&q[0]-l[0]>=Math.abs(l[1]-q[1])/po+.01);
+    if(!pre.length&&f[1]/pi<f[0]-.5)pre.push([f[1]/pi,f[1]]);
+    if(!pos.length&&Ln-l[1]/po>l[0]+.5)pos.push([Ln-l[1]/po,l[1]]);
+    p=[[0,0],...pre,...ct,...pos,[Ln,0]]}
+  p.sort((x,y)=>x[0]-y[0]);return p.filter((q,i)=>!i||q[0]-p[i-1][0]>.05)}
+const lerp=(p,s)=>{for(let i=1;i<p.length;i++)if(s<=p[i][0]){const a=p[i-1],b=p[i],t=(s-a[0])/((b[0]-a[0])||1);return a[1]+t*(b[1]-a[1])}return p[p.length-1][1]};
+// Cantos arredondados: a inclinação muda aos poucos, no máximo "maxdp" por haste quando há espaço.
+function pathPts(j){const b=j.bore,raw=rawPts(j),f=[];
+  for(let i=1;i<raw.length-1;i++){const p=raw[i-1],v=raw[i],n=raw[i+1],m1=(v[1]-p[1])/(v[0]-p[0]),m2=(n[1]-v[1])/(n[0]-v[0]),dp=Math.abs(m2-m1)*100;if(dp<.5)continue;
+    const h=Math.min(Math.ceil(dp/Math.max(1,b.maxdp))*b.rod/2,(v[0]-p[0])/2,(n[0]-v[0])/2);f.push({v:v[0],h,d0:lerp(raw,v[0]-h),d1:v[1],d2:lerp(raw,v[0]+h)})}
+  const out=[],N=Math.max(2,Math.ceil(b.len));
+  for(let k=0;k<=N;k++){const s=b.len*k/N;let d=lerp(raw,s);const q=f.find(x=>s>x.v-x.h&&s<x.v+x.h);if(q){const t=(s-(q.v-q.h))/(2*q.h);d=(1-t)*(1-t)*q.d0+2*t*(1-t)*q.d1+t*t*q.d2}out.push([s,Math.max(0,d)])}
+  out[0][1]=0;out[N][1]=0;return out}
+function depthAt(j,s,pts){pts=pts||pathPts(j);if(s<=0||s>=j.bore.len)return 0;return lerp(pts,s)}
+function rods(j){const b=j.bore,pts=pathPts(j),n=Math.max(1,Math.ceil(b.len/b.rod-1e-9)),out=[];let pp=null;
+  for(let i=1;i<=n;i++){const s0=(i-1)*b.rod,s1=Math.min(i*b.rod,b.len),d0=depthAt(j,s0,pts),d1=depthAt(j,s1,pts),pitch=(d0-d1)/((s1-s0)||1)*100;
+    out.push({n:i,s0,s1,depth:d1,pitch,sharp:(pp!=null&&Math.abs(pitch-pp)>b.maxdp+.75)||Math.abs(pitch)>Math.max(b.pin,b.pout)+2});pp=pitch}return out}
+function analyze(j){const b=j.bore,pts=pathPts(j),rR=b.reamer/24,cl=b.clear/12;
+  return j.utils.map((u,i)=>{const rU=(u.diam||0)/24;let st='ok',sep=null,under=null;const par=u.kind==='par';
+    const a=par?Math.min(u.st,u.st2):u.st-2-rU,z=par?Math.max(u.st,u.st2):u.st+2+rU;
+    if(z<0||a>b.len)return{u,i,st:'fora',sep:null};
+    if(u.depth==null)return{u,i,st:'unk',sep:null};
+    const lo=Math.max(0,a),hi=Math.min(b.len,z);let min=Infinity,at=lo;
+    const uc=u.depth+rU;for(let s=lo;s<=hi+1e-9;s+=.5){const dz=depthAt(j,s,pts)-uc;const d=(par?Math.hypot(u.offset||0,dz):Math.abs(dz))-rU-rR;if(d<min){min=d;at=s}}
+    sep=min;under=depthAt(j,par?at:Math.min(b.len,Math.max(0,u.st)),pts)>uc;
+    if(sep<cl-1e-6)st='conf';else if(!u.verified)st='unv';
+    return{u,i,st,sep,under,at}})}
+function suggest(j){const b=j.bore,rR=b.reamer/24,cl=b.clear/12;let changed=0;
+  for(let it=0;it<5;it++){const bad=analyze(j).filter(r=>r.st==='conf');if(!bad.length)break;
+    for(const r of bad){const u=r.u,rU=(u.diam||0)/24,par=u.kind==='par';
+      const uc=u.depth+rU,und=uc+rU+cl+rR+.25,ovr=uc-rU-cl-rR-.25,cur=depthAt(j,par?r.at:u.st);
+      const canOver=ovr-it*.25>=b.cover/12;const tgt=(canOver&&Math.abs(ovr-cur)<Math.abs(und-cur))?ovr-it*.25:und+it*.25;
+      const w=(par?2:Math.max(3,2+rU+.5))+b.rod/2+it*b.rod/2;let a=(par?Math.min(u.st,u.st2):u.st)-w,z=(par?Math.max(u.st,u.st2):u.st)+w;
+      a=Math.max(1,a);z=Math.min(b.len-1,z);if(z<=a)continue;
+      j.ctrl=(j.ctrl||[]).filter(q=>q.st<a-.01||q.st>z+.01);j.ctrl.push({st:+a.toFixed(1),depth:+tgt.toFixed(2)},{st:+z.toFixed(1),depth:+tgt.toFixed(2)});changed++}}
+  return changed}
+
+/* ================= Ticket 811 ================= */
+const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d?d.toLocaleDateString(S.lang==='es'?'es-US':'pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}):'—';
+function nth(y,m,wd,n){const d=new Date(y,m,1);let c=0;for(;;d.setDate(d.getDate()+1)){if(d.getDay()===wd&&++c===n)return d.getDate()}}
+function holiday(d){const y=d.getFullYear(),m=d.getMonth(),k=d.getDate();
+  if(m===0&&k===1)return 1;if(m===0&&k===nth(y,0,1,3))return 1;if(m===6&&k===4)return 1;if(m===8&&k===nth(y,8,1,1))return 1;
+  if(m===10&&k===nth(y,10,4,4))return 1;if(m===11&&k===25)return 1;
+  if(m===4&&d.getDay()===1&&k>24)return 1;return 0}
+const biz=d=>d.getDay()!==0&&d.getDay()!==6&&!holiday(d);
+function ticket(j){const d=pd(j.ticket.date);if(!d||!j.ticket.num)return{st:'none'};
+  const s=new Date(d);let c=0;while(c<2){s.setDate(s.getDate()+1);if(biz(s))c++}
+  do{s.setDate(s.getDate()+1)}while(!biz(s));
+  const e=new Date(d);e.setDate(e.getDate()+30);const t=new Date();t.setHours(0,0,0,0);
+  const left=Math.round((e-t)/864e5);return{st:t<s?'wait':t>e?'exp':'ok',start:s,end:e,left}}
+
+/* ================= Liberação ================= */
+function gate(j){const out=[],t=ticket(j);
+  out.push(t.st==='ok'?{k:'ok',x:L('Ticket 811 válido por mais '+t.left+' dias','Ticket 811 válido por '+t.left+' días más')}:
+    t.st==='none'?{k:'bad',x:L('Falta o número e a data do ticket 811','Falta el número y la fecha del ticket 811')}:
+    t.st==='wait'?{k:'bad',x:L('Prazo de marcação ainda correndo. Pode furar a partir de '+fdate(t.start),'Plazo de marcación en curso. Puede perforar desde '+fdate(t.start))}:
+    {k:'bad',x:L('Ticket 811 vencido em '+fdate(t.end)+'. Peça outro','Ticket 811 vencido el '+fdate(t.end)+'. Pida otro')});
+  const pend=j.members.filter(m=>m.status!=='marked'&&m.status!=='clear');
+  out.push(!j.members.length?{k:'bad',go:'obra',x:L('Cadastre as concessionárias notificadas no ticket','Registre las empresas notificadas en el ticket')}:
+    pend.length?{k:'bad',go:'obra',x:L('Sem resposta de: ','Sin respuesta de: ')+pend.map(m=>m.name).join(', ')}:{k:'ok',x:L('Todas as concessionárias responderam','Todas las empresas respondieron')});
+  const an=analyze(j).filter(r=>r.st!=='fora'),unk=an.filter(r=>r.st==='unk'),unv=an.filter(r=>r.st==='unv'),conf=an.filter(r=>r.st==='conf');
+  out.push(!j.utils.length?{k:'warn',go:'redes',x:L('Nenhuma rede cadastrada. Confira as marcas no local','Ninguna red registrada. Revise las marcas en el sitio')}:
+    unk.length?{k:'bad',go:'redes',x:L(unk.length+' rede(s) sem profundidade. Sondar antes de furar',unk.length+' red(es) sin profundidad. Sondear antes de perforar')}:
+    unv.length?{k:'bad',go:'redes',x:L(unv.length+' rede(s) com profundidade não confirmada por sondagem',unv.length+' red(es) con profundidad no confirmada por sondeo')}:
+    {k:'ok',x:L('Todas as redes no trajeto foram expostas e medidas','Todas las redes en el trayecto fueron expuestas y medidas')});
+  out.push(conf.length?{k:'bad',go:'plano',x:L(conf.length+' conflito(s) de distância no plano',conf.length+' conflicto(s) de distancia en el plan')}:{k:'ok',x:L('Plano sem conflito de distância','Plan sin conflicto de distancia')});
+  const sharp=rods(j).filter(r=>r.sharp).length;
+  if(sharp)out.push({k:'warn',go:'plano',x:L(sharp+' haste(s) com curva ou inclinação acima do limite',sharp+' barra(s) con curva o inclinación sobre el límite')});
+  if(!j.photos.length)out.push({k:'warn',go:'diario',x:L('Nenhuma foto das marcas no local','Ninguna foto de las marcas en el sitio')});
+  return{items:out,ok:!out.some(o=>o.k==='bad'),done:out.filter(o=>o.k==='ok').length,total:out.length}}
+
+/* ================= Fotos (IndexedDB com reserva em memória) ================= */
+const mem=new Map();let idb=null;
+(function(){try{const r=indexedDB.open('furoseguro',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>{idb=r.result;if(S.tab==='diario')render()};r.onerror=()=>{}}catch(e){}})();
+function putPhoto(id,data){mem.set(id,data);try{idb&&idb.transaction('p','readwrite').objectStore('p').put(data,id)}catch(e){}}
+function delPhoto(id){mem.delete(id);try{idb&&idb.transaction('p','readwrite').objectStore('p').delete(id)}catch(e){}}
+function getPhoto(id){return new Promise(res=>{if(mem.has(id))return res(mem.get(id));if(!idb)return res(null);try{const q=idb.transaction('p').objectStore('p').get(id);q.onsuccess=()=>{if(q.result)mem.set(id,q.result);res(q.result||null)};q.onerror=()=>res(null)}catch(e){res(null)}})}
+function shrink(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+
+/* ================= Interface: utilidades ================= */
+let toastT;function toast(x){const t=$('toast');t.textContent=x;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function sheet(html,onsubmit){const s=$('sheet');s.innerHTML='<form novalidate>'+html+'</form>';s.classList.add('show');s.firstChild.onsubmit=e=>{e.preventDefault();if(onsubmit(new FormData(e.target),e.target)!==false)closeSheet()};const f=s.querySelector('input,select,textarea,button');f&&f.focus({preventScroll:true})}
+function closeSheet(){const s=$('sheet');s.classList.remove('show');s.innerHTML=''}
+const fld=(label,name,val,extra)=>`<label class="f">${esc(label)}<input id="f-${name}" name="${name}" value="${esc(val)}" ${extra||'inputmode="decimal"'} autocomplete="off"></label>`;
+const gateLi=o=>`<li><span class="m ${o.k}">${o.k==='ok'?'✓':o.k==='bad'?'✕':'!'}</span>${o.go&&o.go!==S.tab?`<button type="button" data-act="tab" data-v="${o.go}">${esc(o.x)}</button>`:`<span>${esc(o.x)}</span>`}</li>`;
+const pill=(k,x)=>`<span class="pill ${k}">${esc(x)}</span>`;
+const stPill=r=>r.st==='conf'?pill('bad',L('Conflito','Conflicto')):r.st==='unk'?pill('bad',L('Sem profundidade','Sin profundidad')):r.st==='unv'?pill('warn',L('Não confirmada','No confirmada')):r.st==='fora'?pill('n',L('Fora do trajeto','Fuera del trayecto')):pill('ok','OK');
+const ICON={obra:'<path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/>',redes:'<path d="M3 8h18M3 16h18M8 4v16M16 4v16"/>',plano:'<path d="M3 6h18M3 6c4 12 14 12 18 0"/><circle cx="12" cy="15" r="1.5"/>',furar:'<path d="M12 3v12M8 11l4 4 4-4M5 21h14"/>',diario:'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/>'};
+const TABS=[['obra','Obra','Obra'],['redes','Redes','Redes'],['plano','Plano','Plan'],['furar','Furar','Perforar'],['diario','Diário','Diario']];
+
+/* ================= Render ================= */
+function render(){
+  document.documentElement.lang=S.lang==='es'?'es':'pt-BR';
+  ['pt','es'].forEach(k=>$('lang-'+k).setAttribute('aria-pressed',S.lang===k));
+  ['ft','m'].forEach(k=>$('unit-'+k).setAttribute('aria-pressed',S.unit===k));
+  $('mute').textContent=S.mute?L('Mudo','Mudo'):L('Som','Voz');$('mute').setAttribute('aria-label',S.mute?L('Voz do app desligada. Ligar','Voz de la app apagada. Encender'):L('Voz do app ligada. Desligar','Voz de la app encendida. Apagar'));$('mute').setAttribute('aria-pressed',!S.mute);
+  const sel=$('jobsel');sel.innerHTML=(S.jobs.length?'':`<option value="">${L('Nenhuma obra','Ninguna obra')}</option>`)+S.jobs.map(j=>`<option value="${esc(j.id)}"${j.id===S.cur?' selected':''}>${esc(j.name||L('Obra sem nome','Obra sin nombre'))}</option>`).join('')+`<option value="+">${L('+ Nova obra','+ Nueva obra')}</option>`;
+  const j=job(),g=j?gate(j):null;
+  const MIC=`<button type="button" id="mic" class="${V.speaking&&V.on?'talk':''}" data-act="mic" aria-pressed="${V.on}" aria-label="${V.on?L('Parar de ouvir','Dejar de escuchar'):L('Ouvir comandos de voz','Escuchar comandos de voz')}"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`;
+  $('nav').innerHTML=TABS.map((t,ti)=>(ti===2?MIC:'')+`<button type="button" data-act="tab" data-v="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24">${ICON[t[0]]}</svg>${t[0]==='obra'&&g&&!g.ok?'<span class="dot"></span>':''}<span>${L(t[1],t[2])}</span></button>`).join('');
+  const v=$('view');
+  if(!j){v.innerHTML=vEmpty();return}
+  v.innerHTML=({obra:vObra,redes:vRedes,plano:vPlano,furar:vFurar,diario:vDiario}[S.tab]||vObra)(j,g);
+  if(S.tab==='diario')fillPhotos(j);
+}
+function vEmpty(){return `<section class="card"><h2>${L('Comece por aqui','Empiece aquí')}</h2>
+  <p class="sub">${L('Cada obra guarda o ticket 811, as redes existentes, o plano do furo e o diário de campo.','Cada obra guarda el ticket 811, las redes existentes, el plan de perforación y el diario de campo.')}</p>
+  <div class="row"><button type="button" class="btn pri" data-act="newjob">${L('Criar obra','Crear obra')}</button><button type="button" class="btn" data-act="example">${L('Abrir obra de exemplo','Abrir obra de ejemplo')}</button></div></section>
+  ${disclaimer()}${rodape()}`}
+const VERSAO_APP='1';let instalar=null;
+const rodape=()=>`<section class="card"><h2>${L('Instalar no celular','Instalar en el celular')}</h2>
+  <p class="sub">${L('Instalado, o app abre em tela cheia e funciona sem internet. No iPhone: Compartilhar, depois Adicionar à Tela de Início.','Instalada, la app abre en pantalla completa y funciona sin internet. En iPhone: Compartir, luego Agregar a inicio.')}</p>
+  ${instalar?`<button type="button" class="btn pri" data-act="instalar">${L('Instalar agora','Instalar ahora')}</button>`:''}
+  <p class="sub">Furo Seguro · v${VERSAO_APP} · ${navigator.onLine?L('com internet','con internet'):L('sem internet: consultas ao vivo indisponíveis','sin internet: consultas en vivo no disponibles')}</p></section>`;
+const disclaimer=()=>`<p class="note">${L('App de teste. Não substitui o ticket do Sunshine 811, as marcas no local nem a sondagem das redes. Mapa público é referência, nunca posição exata.','App de prueba. No reemplaza el ticket de Sunshine 811, las marcas en el sitio ni el sondeo de las redes. Un mapa público es referencia, nunca posición exacta.')}</p>`;
+
+function vObra(j,g){const t=ticket(j);
+  const tk=t.st==='none'?'':`<div class="row" style="align-items:center">${t.st==='ok'?pill('ok',L('Válido','Válido')):t.st==='wait'?pill('warn',L('Aguardando marcação','Esperando marcación')):pill('bad',L('Vencido','Vencido'))}
+    <span class="meta">${L('Pode furar a partir de','Puede perforar desde')} <b>${fdate(t.start)}</b> · ${L('vence','vence')} <b>${fdate(t.end)}</b></span></div>`;
+  return `<section class="gate ${g.ok?'ok':'bad'}" id="gate"><h2>${g.ok?L('Liberado para furar','Liberado para perforar'):L('Não liberado','No liberado')}</h2>
+    <div class="bar" role="progressbar" aria-valuenow="${g.done}" aria-valuemax="${g.total}"><i style="width:${Math.round(g.done/g.total*100)}%"></i></div>
+    <ul class="chk">${g.items.map(gateLi).join('')}</ul></section>
+  <section class="card"><h2>${L('Dados da obra','Datos de la obra')}${j.demo?pill('warn',L('Exemplo','Ejemplo')):''}</h2>
+    <label class="f">${L('Nome da obra','Nombre de la obra')}<input id="j-name" data-f="name" data-k="txt" value="${esc(j.name)}"></label>
+    <label class="f">${L('Endereço ou trecho','Dirección o tramo')}<input id="j-addr" data-f="addr" data-k="txt" value="${esc(j.addr)}"></label>
+    <div class="grid2"><label class="f">Latitude<input id="j-lat" data-f="lat" data-k="num" inputmode="decimal" value="${j.lat==null?'':esc(j.lat)}"></label>
+    <label class="f">Longitude<input id="j-lon" data-f="lon" data-k="num" inputmode="text" value="${j.lon==null?'':esc(j.lon)}"></label></div>
+    <button type="button" class="btn ghost" data-act="gps">${L('Usar minha posição (GPS)','Usar mi posición (GPS)')}</button></section>
+  <section class="card"><h2>Ticket Sunshine 811</h2>
+    <div class="grid2"><label class="f">${L('Número do ticket','Número del ticket')}<input id="j-tnum" data-f="ticket.num" data-k="txt" value="${esc(j.ticket.num)}"></label>
+    <label class="f">${L('Data do pedido','Fecha de la solicitud')}<input id="j-tdate" type="date" data-f="ticket.date" data-k="txt" value="${esc(j.ticket.date)}"></label></div>
+    ${tk}<p class="sub">${L('Regra da Flórida: 2 dias úteis completos antes de furar; o ticket vale 30 dias corridos. Feriados são estimados aqui. Vale a data impressa no ticket.','Regla de Florida: 2 días hábiles completos antes de perforar; el ticket vale 30 días corridos. Los feriados aquí son estimados. Vale la fecha impresa en el ticket.')}</p>
+    <a href="https://exactix.sunshine811.com" target="_blank" rel="noopener">${L('Abrir o Exactix (Sunshine 811)','Abrir Exactix (Sunshine 811)')}</a></section>
+  <section class="card"><h2>${L('Concessionárias notificadas','Empresas notificadas')}<span class="pill n">${j.members.filter(m=>m.status==='marked'||m.status==='clear').length}/${j.members.length}</span></h2>
+    <p class="sub">${L('Copie a lista do ticket e marque a resposta de cada uma.','Copie la lista del ticket y marque la respuesta de cada una.')}</p>
+    ${j.members.map((m,i)=>`<div class="item" style="--c:${TYPES[m.type]?TYPES[m.type].c:'var(--line)'}"><div class="top"><div><div class="ttl">${esc(m.name)}</div><div class="meta">${esc(tname(m.type))}</div></div>
+      <button type="button" class="btn sm ghost" data-act="delmember" data-i="${i}" aria-label="${L('Excluir','Eliminar')} ${esc(m.name)}">✕</button></div>
+      <div class="st3"><button type="button" class="ok" data-act="mst" data-i="${i}" data-v="marked" aria-pressed="${m.status==='marked'}">${L('Marcou','Marcó')}</button>
+      <button type="button" class="ok" data-act="mst" data-i="${i}" data-v="clear" aria-pressed="${m.status==='clear'}">${L('Sem rede no local','Sin red en el sitio')}</button>
+      <button type="button" class="bad" data-act="mst" data-i="${i}" data-v="noresp" aria-pressed="${m.status==='noresp'}">${L('Sem resposta','Sin respuesta')}</button></div></div>`).join('')||`<p class="empty">${L('Nenhuma concessionária cadastrada.','Ninguna empresa registrada.')}</p>`}
+    <button type="button" class="btn" data-act="addmember">${L('Adicionar concessionária','Agregar empresa')}</button></section>
+  ${disclaimer()}${rodape()}
+  <button type="button" class="btn bad" data-act="deljob">${L('Excluir esta obra','Eliminar esta obra')}</button>`}
+
+const SOURCES=[
+ {id:'s811',pt:['Sunshine 811 · respostas do ticket','Quem respondeu, com que código. É a fonte que manda.'],es:['Sunshine 811 · respuestas del ticket','Quién respondió y con qué código. Es la fuente que manda.'],url:'https://exactix.sunshine811.com'},
+ {id:'orl',pt:['City of Orlando · portal de redes','Drenagem, esgoto e água de reúso da cidade, a partir de as-built. Exige conferência em campo.'],es:['City of Orlando · portal de redes','Drenaje, alcantarillado y agua de reúso de la ciudad, a partir de as-built. Exige verificación en campo.'],url:'https://gis.orlando.gov/portal/apps/webappviewer/index.html?id=97221422e91549fdb9a3cb74e85aed8e'},
+ {id:'oc',pt:['Orange County · quem atende água e esgoto','Consulta ao vivo pelo ponto da obra. Mostra a prestadora, não o traçado.'],es:['Orange County · quién atiende agua y alcantarillado','Consulta en vivo por el punto de la obra. Muestra la empresa, no el trazado.'],q:'oc'},
+ {id:'fdot',pt:['FDOT · licenças na faixa da rodovia','Consulta ao vivo num raio de 150 m. Mostra quem tem licença de rede, não a posição.'],es:['FDOT · permisos en la franja de la carretera','Consulta en vivo en un radio de 150 m. Muestra quién tiene permiso de red, no la posición.'],q:'fdot'},
+ {id:'npms',pt:['NPMS · gasodutos de transmissão','Um condado por vez, erro de até 500 pés. Não mostra rede de distribuição.'],es:['NPMS · gasoductos de transmisión','Un condado por vez, error de hasta 500 pies. No muestra red de distribución.'],url:'https://www.npms.phmsa.dot.gov/'}];
+function vRedes(j){const an=analyze(j);
+  return `<section class="card"><h2>${L('Redes no trajeto','Redes en el trayecto')}<span class="pill n">${j.utils.length}</span></h2>
+    <p class="sub">${L('Posição medida a partir da entrada do furo. Profundidade só vale depois da sondagem.','Posición medida desde la entrada de la perforación. La profundidad solo vale después del sondeo.')}</p>
+    ${an.map(r=>{const u=r.u;return `<div class="item" style="--c:${(TYPES[u.type]||TYPES.outro).c}"><div class="top"><div><div class="ttl">${r.i+1}. ${esc(tname(u.type))}${u.diam?' · '+fmtI(u.diam):''}</div>
+      <div class="meta">${u.kind==='par'?L('Paralela de ','Paralela de ')+fmtS(u.st)+L(' a ',' a ')+fmtS(u.st2)+' · '+L('afastada ','separada ')+fmtD(u.offset||0):L('Cruza em ','Cruza en ')+fmtS(u.st)} · ${L('prof.','prof.')} ${u.depth==null?'?':fmtD(u.depth)}</div>
+      <div class="meta">${esc((SRC[u.src]||SRC.m811)[S.lang==='es'?1:0])}${u.verified?' · '+L('exposta e medida','expuesta y medida'):''}${u.note?' · '+esc(u.note):''}</div></div>${stPill(r)}</div>
+      ${r.sep!=null?`<div class="meta">${L('Folga até o furo','Holgura hasta la perforación')}: <b>${fmtD(Math.max(0,r.sep))}</b> (${L('mínimo','mínimo')} ${fmtI(j.bore.clear)}) · ${r.under?L('furo passa por baixo','la perforación pasa por debajo'):L('furo passa por cima','la perforación pasa por encima')}</div>`:''}
+      <div class="row"><button type="button" class="btn sm" data-act="editutil" data-i="${r.i}">${L('Editar','Editar')}</button>${!u.verified?`<button type="button" class="btn sm" data-act="verify" data-i="${r.i}">${L('Registrar sondagem','Registrar sondeo')}</button>`:''}<button type="button" class="btn sm ghost" data-act="delutil" data-i="${r.i}">${L('Excluir','Eliminar')}</button></div></div>`}).join('')||`<p class="empty">${L('Nenhuma rede cadastrada. Adicione o que estiver marcado no chão.','Ninguna red registrada. Agregue lo que esté marcado en el suelo.')}</p>`}
+    <button type="button" class="btn pri" data-act="addutil">${L('Adicionar rede','Agregar red')}</button></section>
+  <section class="card"><h2>${L('Fontes públicas','Fuentes públicas')}<span class="pill n">${SOURCES.filter(s=>j.src[s.id]).length}/${SOURCES.length}</span></h2>
+    <p class="sub">${L('Marque o que já foi consultado. O que achar, cadastre como rede com a fonte "Mapa público".','Marque lo que ya consultó. Lo que encuentre, regístrelo como red con la fuente "Mapa público".')}</p>
+    ${SOURCES.map(s=>{const x=s[S.lang==='es'?'es':'pt'];return `<div class="srcrow"><button type="button" class="tick" data-act="src" data-v="${s.id}" aria-pressed="${!!j.src[s.id]}" aria-label="${L('Consultado','Consultado')}: ${esc(x[0])}">${j.src[s.id]?'✓':''}</button>
+      <div class="body"><b>${esc(x[0])}</b><span class="meta">${esc(x[1])}</span>
+      ${s.url?`<a href="${s.url}" target="_blank" rel="noopener">${L('Abrir','Abrir')}</a>`:`<button type="button" class="btn sm" data-act="query" data-v="${s.q}">${L('Consultar agora','Consultar ahora')}</button>`}
+      ${j.res&&j.res[s.id]?`<div class="res">${j.res[s.id]}</div>`:''}</div></div>`}).join('')}
+    <p class="note info">${L('Redes de água e esgoto dos condados de Orange e Seminole só saem por pedido formal. Energia, gás e telecom não têm mapa público: respondem pelo ticket.','Las redes de agua y alcantarillado de los condados de Orange y Seminole solo se entregan por solicitud formal. Energía, gas y telecom no tienen mapa público: responden por el ticket.')}</p></section>`}
+
+function profile(j){const b=j.bore,pts=pathPts(j),an=analyze(j),rd=rods(j);
+  const maxD=Math.max(6,...pts.map(p=>p[1]+1.5),...j.utils.filter(u=>u.depth!=null).map(u=>u.depth+1.5),...j.log.map(l=>l.depth+1));
+  const zoom=!!S.zoom,W=zoom?Math.max(340,Math.round(b.len*6)+60):340,H=250,ml=40,mr=14,mt=22,mb=26,xs=(W-ml-mr)/b.len,ys=(H-mt-mb)/maxD,X=s=>ml+s*xs,Y=d=>mt+d*ys;
+  let g='';const step=maxD>14?4:2;
+  for(let d=0;d<=maxD;d+=step)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(d)}" y2="${Y(d)}" stroke="var(--line)" stroke-width="${d?1:0}"/><text x="${ml-5}" y="${Y(d)+4}" text-anchor="end">${S.unit==='m'?dec(d*FT_M,1):d}</text>`;
+  const every=Math.max(1,Math.ceil(rd.length/12));
+  rd.forEach(r=>{g+=`<line x1="${X(r.s1)}" x2="${X(r.s1)}" y1="${Y(0)-4}" y2="${Y(0)+4}" stroke="var(--muted)"/>`;if(r.n%every===0||r.n===rd.length)g+=`<text x="${X(r.s1)}" y="${H-8}" text-anchor="middle">${S.unit==='m'?dec(r.s1*FT_M,0):Math.round(r.s1)}</text>`});
+  g+=`<rect x="${ml}" y="${Y(0)-3}" width="${W-ml-mr}" height="3" fill="var(--ink)"/><text x="${ml}" y="13">${L('Entrada','Entrada')}</text><text x="${W-mr}" y="13" text-anchor="end">${L('Saída','Salida')} · ${fmtS(b.len)}</text>`;
+  an.forEach(r=>{const u=r.u,c=(TYPES[u.type]||TYPES.outro).c,cl=b.clear/12;if(r.st==='fora')return;
+    if(u.kind==='par'){const a=Math.max(0,Math.min(u.st,u.st2)),z=Math.min(b.len,Math.max(u.st,u.st2));if(u.depth==null)return;
+      g+=`<line x1="${X(a)}" x2="${X(z)}" y1="${Y(u.depth+(u.diam||0)/24)}" y2="${Y(u.depth+(u.diam||0)/24)}" stroke="${c}" stroke-width="5" stroke-dasharray="10 5"/><text x="${X(a)+2}" y="${Y(u.depth)-7}" style="fill:var(--ink)">${r.i+1} ∥</text>`;return}
+    if(u.depth==null){g+=`<line x1="${X(u.st)}" x2="${X(u.st)}" y1="${Y(0)}" y2="${H-mb}" stroke="${c}" stroke-width="3" stroke-dasharray="4 4"/><text x="${X(u.st)+5}" y="${Y(maxD)-6}" style="fill:var(--bad);font-size:14px;font-weight:800">${r.i+1} ?</text>`;return}
+    const rr=Math.max(6,(u.diam||2)/24*ys),uc=u.depth+(u.diam||0)/24;
+    g+=`<ellipse cx="${X(u.st)}" cy="${Y(uc)}" rx="${Math.max(rr+3,(cl+(u.diam||0)/24)*xs)}" ry="${(cl+(u.diam||0)/24)*ys}" fill="${r.st==='conf'?'var(--badbg)':'none'}" stroke="${r.st==='conf'?'var(--bad)':'var(--muted)'}" stroke-dasharray="4 3"/>
+      <circle cx="${X(u.st)}" cy="${Y(uc)}" r="${rr}" fill="${c}" stroke="var(--ink)" stroke-width="${u.verified?2:1}"/><text x="${X(u.st)}" y="${Y(uc)-rr-5}" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:800">${r.i+1}</text>`});
+  g+=`<polyline points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="${Math.max(4,b.reamer/12*ys)}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  j.log.forEach(l=>{g+=`<rect x="${X(l.st)-4}" y="${Y(l.depth)-4}" width="8" height="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>`});
+  if(j.started&&j.curRod>0){const s=Math.min(b.len,j.curRod*b.rod);g+=`<line x1="${X(s)}" x2="${X(s)}" y1="${mt}" y2="${H-mb}" stroke="var(--ink)" stroke-width="2"/>`}
+  return `<div class="profwrap" tabindex="0" aria-label="${L('Perfil do furo','Perfil de la perforación')}"><svg ${zoom?`width="${W}" height="${H}"`:'style="width:100%;height:auto"'} viewBox="0 0 ${W} ${H}" role="img">${g}</svg></div>
+    <button type="button" class="btn sm ghost" data-act="zoom">${zoom?L('Ver o furo inteiro','Ver la perforación entera'):L('Ampliar o perfil (arraste para os lados)','Ampliar el perfil (arrastre a los lados)')}</button>
+    <p class="sub">${L('Escala vertical ampliada. Linha laranja: furo planejado. Círculos: redes, com a folga mínima tracejada. Quadrados: leituras feitas.','Escala vertical ampliada. Línea naranja: perforación planificada. Círculos: redes, con la holgura mínima punteada. Cuadrados: lecturas hechas.')}</p>`}
+function vPlano(j){const b=j.bore,an=analyze(j).filter(r=>r.st!=='fora'),conf=an.filter(r=>r.st==='conf'),rd=rods(j);
+  return `<section class="card"><h2>${L('Perfil do furo','Perfil de la perforación')}</h2>${profile(j)}
+    ${conf.length?`<div class="alert bad">${L(conf.length+' conflito(s): o furo passa a menos de '+fmtI(b.clear)+' de uma rede.',conf.length+' conflicto(s): la perforación pasa a menos de '+fmtI(b.clear)+' de una red.')}</div>
+      <button type="button" class="btn pri" data-act="suggest">${L('Ajustar profundidade para desviar','Ajustar profundidad para desviar')}</button>`:
+      an.length?`<div class="alert ok">${L('Sem conflito de distância nas redes com profundidade conhecida.','Sin conflicto de distancia en las redes con profundidad conocida.')}</div>`:''}
+    ${rd.some(r=>r.sharp)?`<div class="alert warn">${L('Curva ou inclinação acima do limite nas hastes ','Curva o inclinación sobre el límite en las barras ')+rd.filter(r=>r.sharp).map(r=>r.n).join(', ')+L('. Afaste a entrada, aumente a inclinação ou reveja o ajuste.','. Aleje la entrada, aumente la inclinación o revise el ajuste.')}</div>`:''}
+    ${an.some(r=>r.st==='unk')?`<div class="alert warn">${L('Há rede sem profundidade. O plano não enxerga esse cruzamento.','Hay una red sin profundidad. El plan no ve ese cruce.')}</div>`:''}
+    ${j.ctrl.length?`<div class="row" style="align-items:center"><span class="meta" style="flex:1">${L('Pontos de ajuste','Puntos de ajuste')}: ${j.ctrl.slice().sort((a,c)=>a.st-c.st).map(q=>fmtS(q.st)+' → '+fmtD(q.depth)).join(' · ')}</span><button type="button" class="btn sm ghost" data-act="clearctrl">${L('Limpar ajustes','Quitar ajustes')}</button></div>`:''}
+    <button type="button" class="btn ghost" data-act="addctrl">${L('Adicionar ponto de ajuste','Agregar punto de ajuste')}</button></section>
+  <section class="card"><h2>${L('Parâmetros','Parámetros')}</h2>
+    <div class="grid2">
+    <label class="f">${L('Comprimento','Longitud')} (${uS()})<input id="b-len" data-f="bore.len" data-k="st" inputmode="decimal" value="${inS(b.len)}"></label>
+    <label class="f">${L('Profundidade alvo','Profundidad objetivo')} (${uS()})<input id="b-depth" data-f="bore.depth" data-k="st" inputmode="decimal" value="${inS(b.depth)}"></label>
+    <label class="f">${L('Inclinação de entrada','Inclinación de entrada')} (%)<input id="b-pin" data-f="bore.pin" data-k="num" inputmode="decimal" value="${esc(b.pin)}"></label>
+    <label class="f">${L('Inclinação de saída','Inclinación de salida')} (%)<input id="b-pout" data-f="bore.pout" data-k="num" inputmode="decimal" value="${esc(b.pout)}"></label>
+    <label class="f">${L('Comprimento da haste','Longitud de la barra')} (${uS()})<input id="b-rod" data-f="bore.rod" data-k="st" inputmode="decimal" value="${inS(b.rod)}"></label>
+    <label class="f">${L('Diâmetro do alargador','Diámetro del ensanchador')} (${uI()})<input id="b-reamer" data-f="bore.reamer" data-k="in" inputmode="decimal" value="${inI(b.reamer)}"></label>
+    <label class="f">${L('Folga mínima até redes','Holgura mínima hasta redes')} (${uI()})<input id="b-clear" data-f="bore.clear" data-k="in" inputmode="decimal" value="${inI(b.clear)}"></label>
+    <label class="f">${L('Cobertura mínima','Cobertura mínima')} (${uI()})<input id="b-cover" data-f="bore.cover" data-k="in" inputmode="decimal" value="${inI(b.cover)}"></label>
+    <label class="f">${L('Mudança máx. por haste','Cambio máx. por barra')} (%)<input id="b-maxdp" data-f="bore.maxdp" data-k="num" inputmode="decimal" value="${esc(b.maxdp)}"></label></div>
+    <p class="sub">${L('Folga, cobertura e limite de curvatura são padrões de teste. Use os valores da licença, do dono da rede e do fabricante da haste.','Holgura, cobertura y límite de curvatura son valores de prueba. Use los de la licencia, del dueño de la red y del fabricante de la barra.')}</p></section>
+  <section class="card"><h2>${L('Haste a haste','Barra por barra')}<span class="pill n">${rd.length}</span></h2>
+    <div class="tablewrap"><table class="rods"><thead><tr><th>${L('Haste','Barra')}</th><th>${L('Até','Hasta')}</th><th>${L('Prof.','Prof.')}</th><th>${L('Incl.','Incl.')}</th></tr></thead><tbody>
+    ${rd.map(r=>`<tr class="${j.started&&r.n===j.curRod+1?'cur':j.started&&r.n<=j.curRod?'done':''}"><td>${r.n}${r.sharp?' '+pill('warn','!'):''}</td><td>${fmtS(r.s1)}</td><td>${fmtD(r.depth)}</td><td>${fmtP(r.pitch)}</td></tr>`).join('')}</tbody></table></div></section>`}
+
+function nextCross(j,s){const list=analyze(j).filter(r=>r.st!=='fora').map(r=>({r,at:r.u.kind==='par'?Math.min(r.u.st,r.u.st2):r.u.st})).filter(o=>o.at>=s-.01).sort((a,c)=>a.at-c.at);return list[0]||null}
+function rodBrief(j,speak){const rd=rods(j),n=rd.length;if(j.curRod>=n)return L('Furo concluído. Todas as '+n+' hastes foram registradas.','Perforación terminada. Las '+n+' barras fueron registradas.');
+  const r=rd[j.curRod],nc=nextCross(j,r.s0),inc=dec(Math.abs(r.pitch),0);
+  let x=L(`Haste ${r.n} de ${n}. Ao final, profundidade ${speak?sayLen(r.depth):fmtD(r.depth)}, inclinação ${r.pitch<-.5?'descendo':r.pitch>.5?'subindo':'nivelada'}${Math.abs(r.pitch)>.5?' '+inc+' por cento':''}.`,
+          `Barra ${r.n} de ${n}. Al final, profundidad ${speak?sayLen(r.depth):fmtD(r.depth)}, inclinación ${r.pitch<-.5?'bajando':r.pitch>.5?'subiendo':'nivelada'}${Math.abs(r.pitch)>.5?' '+inc+' por ciento':''}.`);
+  if(nc){const d=nc.at-r.s0,u=nc.r.u,nm=sname(u.type),dist=speak?sayLen(Math.max(0,d)):fmtS(Math.max(0,d));
+    if(d<=j.bore.rod+.01)x+=' '+(nc.r.st==='unk'?L(`Atenção: ${nm} nesta haste, sem profundidade conhecida. Pare e sonde.`,`Atención: ${nm} en esta barra, sin profundidad conocida. Pare y sondee.`):
+      nc.r.st==='conf'?L(`Atenção: conflito com ${nm} nesta haste. Não avance sem ajustar o plano.`,`Atención: conflicto con ${nm} en esta barra. No avance sin ajustar el plan.`):
+      L(`Atenção: ${nm} nesta haste, a ${dist}. Passar por ${nc.r.under?'baixo':'cima'}.`,`Atención: ${nm} en esta barra, a ${dist}. Pasar por ${nc.r.under?'debajo':'encima'}.`));
+    else x+=' '+L(`A seguir vem a ${nm}, daqui a ${dist}.`,`Sigue la ${nm}, en ${dist}.`)}
+  return x}
+function vFurar(j,g){const rd=rods(j),n=rd.length;
+  if(!j.started)return `<section class="gate ${g.ok?'ok':'bad'}"><h2>${g.ok?L('Liberado para furar','Liberado para perforar'):L('Não liberado','No liberado')}</h2>
+      ${g.ok?'':`<ul class="chk">${g.items.filter(o=>o.k==='bad').map(gateLi).join('')}</ul>`}</section>
+    <section class="card"><h2>${L('Modo perfuração','Modo perforación')}</h2><p class="sub">${L('Tela grande, uma haste por vez, com comandos e leituras por voz. São '+n+' hastes neste plano.','Pantalla grande, una barra por vez, con comandos y lecturas por voz. Son '+n+' barras en este plan.')}</p>
+      ${g.ok?`<button type="button" class="btn pri" data-act="start" data-v="0">${L('Iniciar perfuração','Iniciar perforación')}</button>`:`<button type="button" class="btn" data-act="tab" data-v="obra">${L('Ver o que falta','Ver lo que falta')}</button>`}
+      <button type="button" class="btn ghost" data-act="start" data-v="1">${L('Treinar sem furar (simulação)','Practicar sin perforar (simulación)')}</button></section>${voiceHelp()}`;
+  const done=j.curRod>=n,r=rd[Math.min(j.curRod,n-1)],nc=done?null:nextCross(j,r.s0),last=j.log[j.log.length-1];
+  let al='';
+  if(nc&&nc.at-r.s0<=j.bore.rod+.01){const nm=tname(nc.r.u.type);al=nc.r.st==='unk'||nc.r.st==='conf'?`<div class="alert bad">${L('PARE: ','PARE: ')}${esc(nm)} ${L('nesta haste','en esta barra')} · ${nc.r.st==='unk'?L('profundidade desconhecida','profundidad desconocida'):L('conflito no plano','conflicto en el plan')}</div>`:
+    `<div class="alert warn">${L('Cruzamento nesta haste','Cruce en esta barra')}: ${esc(nm)} · ${fmtS(nc.at)} · ${L('prof.','prof.')} ${fmtD(nc.r.u.depth)}</div>`}
+  if(last&&!done&&last.rod>=r.n-1&&last.dev!=null&&Math.abs(last.dev)>=.5)al+=`<div class="alert ${last.risk?'bad':'warn'}">${L('Última leitura','Última lectura')}: ${fmtD(last.depth)} · ${last.dev>0?L('mais fundo','más hondo'):L('mais raso','menos hondo')} ${fmtD(Math.abs(last.dev))}${last.risk?' · '+L('folga abaixo do mínimo','holgura bajo el mínimo'):''}</div>`;
+  return `${j.train?`<p class="note">${L('Simulação: obra não liberada. Não use para furar de verdade.','Simulación: obra no liberada. No use para perforar de verdad.')}</p>`:''}
+  <section class="card" id="drill"><h2>${done?L('Furo concluído','Perforación terminada'):L('Haste','Barra')+' '+r.n+' / '+n}<span class="pill n">${fmtS(Math.min(j.bore.len,j.curRod*j.bore.rod))} / ${fmtS(j.bore.len)}</span></h2>
+    <div class="bar" role="progressbar" aria-valuenow="${j.curRod}" aria-valuemax="${n}"><i style="width:${Math.round(j.curRod/n*100)}%"></i></div>
+    ${done?`<div class="alert ok">${L('Todas as hastes registradas. Tire as fotos finais e gere o relatório no Diário.','Todas las barras registradas. Tome las fotos finales y genere el informe en el Diario.')}</div>
+    <div class="kpis"><div class="kpi"><small>${L('Leituras feitas','Lecturas hechas')}</small><b>${j.log.length}</b></div><div class="kpi"><small>${L('Maior desvio','Mayor desvío')}</small><b>${j.log.length?fmtD(Math.max(...j.log.map(l=>Math.abs(l.dev||0)))):'—'}</b></div></div>
+    <button type="button" class="btn pri" data-act="tab" data-v="diario">${L('Ir para o Diário','Ir al Diario')}</button>`:
+    `<div class="kpis"><div class="kpi"><small>${L('Profundidade ao final','Profundidad al final')}</small><b>${fmtD(r.depth)}</b></div>
+      <div class="kpi"><small>${L('Inclinação','Inclinación')}</small><b>${fmtP(r.pitch)}</b></div></div>
+    <div class="meta" style="font-size:16px">${nc?L('Próxima rede','Próxima red')+': <b>'+esc(tname(nc.r.u.type))+'</b> '+(nc.at-r.s0<=j.bore.rod+.01?L('nesta haste','en esta barra'):L('daqui a','en')+' '+fmtS(nc.at-r.s0)):L('Sem redes cadastradas à frente','Sin redes registradas adelante')}</div>`}
+    ${al}
+    <div class="drillbtns">${done?'':`<button type="button" class="btn pri wide" data-act="next">${L('Haste concluída','Barra lista')}</button>`}
+      <button type="button" class="btn" data-act="read">${L('Registrar leitura','Registrar lectura')}</button><button type="button" class="btn" data-act="repeat">${L('Repetir','Repetir')}</button>
+      <button type="button" class="btn" data-act="note">${L('Anotar','Anotar')}</button><button type="button" class="btn" data-act="shot">${L('Foto','Foto')}</button>
+      <button type="button" class="btn bad wide" data-act="halt">${L('PARAR · registrar ocorrência','PARAR · registrar incidente')}</button></div>
+    <div class="row"><button type="button" class="btn sm ghost" data-act="prev">${L('Voltar uma haste','Volver una barra')}</button><button type="button" class="btn sm ghost" data-act="undo">${L('Desfazer','Deshacer')}</button><button type="button" class="btn sm ghost" data-act="endrill">${L('Sair do modo perfuração','Salir del modo perforación')}</button></div></section>
+  <section class="card"><h2>${L('Perfil','Perfil')}</h2>${profile(j)}</section>${voiceHelp()}`}
+function voiceHelp(){return `<section class="card"><h2>${L('Comandos de voz','Comandos de voz')}</h2>
+  <p class="sub">${L('Toque no microfone uma vez e fale. Ele continua ouvindo até você tocar de novo.','Toque el micrófono una vez y hable. Sigue escuchando hasta que lo toque otra vez.')}</p>
+  <ul class="chk" style="font-weight:600">${(S.lang==='es'?['«barra lista» o «siguiente»','«profundidad 4 pies 2 pulgadas»','«anotar roca dura en este tramo»','«red de gas en 40 pies profundidad 3 pies»','«cuánto falta» · «repetir» · «estado»','«deshacer» anula lo último que dictó','«parar» registra un incidente','Micrófono ámbar: la app está hablando. Espere que termine.']:
+    ['“haste concluída” ou “próxima”','“profundidade 4 pés 2 polegadas”','“anotar rocha dura neste trecho”','“rede de gás em 40 pés profundidade 3 pés”','“quanto falta” · “repetir” · “status”','“desfazer” anula a última coisa ditada','“parar” registra uma ocorrência','Microfone âmbar: o app está falando. Espere terminar.']).map(x=>`<li><span>${x}</span></li>`).join('')}</ul>
+  <div class="row"><label class="f" style="flex:3 1 200px">${L('Ou digite um comando','O escriba un comando')}<input id="cmdtxt" enterkeyhint="send" autocomplete="off"></label><button type="button" class="btn" style="flex:1 1 90px;align-self:flex-end" data-act="cmd">${L('Enviar','Enviar')}</button></div></section>`}
+
+function vDiario(j){const ev=[...j.notes.map(n=>({t:n.t,x:n.text,k:n.kind||'nota',st:n.st})),...j.log.map(l=>({t:l.t,k:'leitura',st:l.st,x:L('Leitura na haste ','Lectura en la barra ')+l.rod+': '+fmtD(l.depth)+(l.dev!=null?' ('+(l.dev>=0?'+':'−')+fmtD(Math.abs(l.dev))+')':'')}))].sort((a,b)=>b.t-a.t);
+  return `<section class="card"><h2>${L('Fotos','Fotos')}<span class="pill n">${j.photos.length}</span></h2>
+    <div class="photos" id="photos">${j.photos.map((p,i)=>`<figure class="photo" style="margin:0"><img alt="${esc(p.cap||L('Foto do local','Foto del sitio'))}" data-pid="${esc(p.id)}"><div><b>${p.st!=null?fmtS(p.st):''}</b> ${esc(p.cap||'')}<br><button type="button" class="btn sm ghost" data-act="delphoto" data-i="${i}">${L('Excluir','Eliminar')}</button></div></figure>`).join('')}</div>
+    ${j.photos.length?'':`<p class="empty">${L('Fotografe as marcas do 811, cada sondagem e os pontos de entrada e saída.','Fotografíe las marcas del 811, cada sondeo y los puntos de entrada y salida.')}</p>`}
+    <button type="button" class="btn pri" data-act="shot">${L('Tirar ou escolher foto','Tomar o elegir foto')}</button></section>
+  <section class="card"><h2>${L('Notas e leituras','Notas y lecturas')}<span class="pill n">${ev.length}</span></h2>
+    ${ev.map(e=>`<div class="item" style="--c:${e.k==='parada'?'var(--bad)':e.k==='leitura'?'var(--ink)':'var(--accent)'}"><div class="meta">${new Date(e.t).toLocaleString(S.lang==='es'?'es-US':'pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${e.st!=null?' · '+fmtS(e.st):''}${e.k==='parada'?' · '+L('OCORRÊNCIA','INCIDENTE'):''}</div><div>${esc(e.x)}</div></div>`).join('')||`<p class="empty">${L('Nada registrado ainda.','Nada registrado todavía.')}</p>`}
+    <button type="button" class="btn" data-act="note">${L('Escrever nota','Escribir nota')}</button></section>
+  <section class="card"><h2>${L('Relatório','Informe')}</h2>
+    <div class="row"><button type="button" class="btn" data-act="copyrep">${L('Copiar relatório','Copiar informe')}</button><button type="button" class="btn" data-act="dlrep">${L('Baixar relatório','Descargar informe')}</button></div>
+    <div class="row"><button type="button" class="btn ghost" data-act="expjson">${L('Exportar obra (.json)','Exportar obra (.json)')}</button><button type="button" class="btn ghost" data-act="impjson">${L('Importar obra','Importar obra')}</button></div></section>`}
+function fillPhotos(j){document.querySelectorAll('#photos img[data-pid]').forEach(im=>getPhoto(im.dataset.pid).then(d=>{if(d)im.src=d;else im.alt=L('Foto não está neste aparelho','La foto no está en este equipo')}))}
+
+function report(j){const g=gate(j),t=ticket(j),an=analyze(j),rd=rods(j),b=j.bore,ln=[];
+  ln.push('FURO SEGURO · '+L('RELATÓRIO DO FURO','INFORME DE PERFORACIÓN'),(j.name||'')+(j.addr?' · '+j.addr:''),L('Gerado em ','Generado el ')+new Date().toLocaleString(S.lang==='es'?'es-US':'pt-BR'),'');
+  ln.push('TICKET 811: '+(j.ticket.num||'—')+(t.start?' · '+L('início ','inicio ')+fdate(t.start)+' · '+L('vence ','vence ')+fdate(t.end):''));
+  ln.push(L('SITUAÇÃO: ','ESTADO: ')+(g.ok?L('LIBERADO','LIBERADO'):L('NÃO LIBERADO','NO LIBERADO')));g.items.forEach(o=>ln.push('  ['+(o.k==='ok'?'ok':o.k==='bad'?'X':'!')+'] '+o.x));
+  ln.push('',L('CONCESSIONÁRIAS','EMPRESAS'));j.members.forEach(m=>ln.push('  '+m.name+' ('+tname(m.type)+'): '+({marked:L('marcou','marcó'),clear:L('sem rede no local','sin red en el sitio'),noresp:L('sem resposta','sin respuesta')}[m.status]||L('pendente','pendiente'))));
+  ln.push('',L('REDES','REDES'));an.forEach(r=>{const u=r.u;ln.push('  '+(r.i+1)+'. '+tname(u.type)+' · '+(u.kind==='par'?fmtS(u.st)+'–'+fmtS(u.st2)+' ∥ '+fmtD(u.offset||0):fmtS(u.st))+' · '+L('prof. ','prof. ')+(u.depth==null?'?':fmtD(u.depth))+' · '+(SRC[u.src]||SRC.m811)[S.lang==='es'?1:0]+(u.verified?L(' · sondada',' · sondeada'):'')+(r.sep!=null?' · '+L('folga ','holgura ')+fmtD(Math.max(0,r.sep)):'')+' · '+({conf:L('CONFLITO','CONFLICTO'),unk:L('SEM PROFUNDIDADE','SIN PROFUNDIDAD'),unv:L('não confirmada','no confirmada'),fora:L('fora do trajeto','fuera del trayecto'),ok:'ok'}[r.st]))});
+  ln.push('',L('PLANO','PLAN')+': '+fmtS(b.len)+' · '+L('prof. alvo ','prof. objetivo ')+fmtD(b.depth)+' · '+L('haste ','barra ')+fmtS(b.rod)+' · '+L('alargador ','ensanchador ')+fmtI(b.reamer)+' · '+L('folga mín. ','holgura mín. ')+fmtI(b.clear));
+  rd.forEach(r=>{const l=j.log.filter(x=>x.rod===r.n).pop();ln.push('  '+L('Haste ','Barra ')+r.n+': '+fmtS(r.s1)+' · '+fmtD(r.depth)+' · '+fmtP(r.pitch)+(l?' · '+L('leitura ','lectura ')+fmtD(l.depth):''))});
+  ln.push('',L('NOTAS','NOTAS'));j.notes.forEach(n=>ln.push('  '+new Date(n.t).toLocaleString(S.lang==='es'?'es-US':'pt-BR')+(n.st!=null?' · '+fmtS(n.st):'')+' · '+(n.kind==='parada'?L('OCORRÊNCIA: ','INCIDENTE: '):'')+n.text));
+  ln.push('',L('Fotos registradas: ','Fotos registradas: ')+j.photos.length,'',L('App de teste. Não substitui o ticket 811, as marcas no local nem a sondagem.','App de prueba. No reemplaza el ticket 811, las marcas en el sitio ni el sondeo.'));
+  return ln.join('\n')}
+
+/* ================= Voz ================= */
+const NUM={zero:0,cero:0,um:1,uma:1,uno:1,una:1,un:1,dois:2,duas:2,dos:2,tres:3,quatro:4,cuatro:4,cinco:5,seis:6,sete:7,siete:7,oito:8,ocho:8,nove:9,nueve:9,dez:10,diez:10,onze:11,once:11,doze:12,doce:12,treze:13,trece:13,catorze:14,quatorze:14,catorce:14,quinze:15,quince:15,dezesseis:16,dieciseis:16,dezessete:17,diecisiete:17,dezoito:18,dieciocho:18,dezenove:19,diecinueve:19,vinte:20,veinte:20,veintiuno:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29,trinta:30,treinta:30,quarenta:40,cuarenta:40,cinquenta:50,cincuenta:50,sessenta:60,sesenta:60,setenta:70,oitenta:80,ochenta:80,noventa:90,cem:100,cien:100,cento:100,ciento:100,duzentos:200,doscientos:200,trezentos:300,trescientos:300};
+function norm(x){let s=String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d),(\d)/g,'$1.$2').replace(/[^\w\s.%-]/g,' ').replace(/\.(?!\d)/g,' ');
+  const tk=s.split(/\s+/).filter(Boolean),out=[];
+  for(let i=0;i<tk.length;i++){if(tk[i] in NUM){let v=NUM[tk[i]],last=v;for(;;){let k=i+1;if((tk[k]==='e'||tk[k]==='y')&&tk[k+1] in NUM)k++;if(tk[k] in NUM&&((last>=100&&NUM[tk[k]]<100)||(last>=20&&last<100&&last%10===0&&NUM[tk[k]]<10))){v+=NUM[tk[k]];last=NUM[tk[k]];i=k}else break}out.push(String(v))}else out.push(tk[i])}
+  return out.join(' ').replace(/(\d+) (virgula|coma|ponto|punto) (\d+)/g,'$1.$3')}
+const UNIT='(pes|pe|pies|pie|ft|metros|metro|mts|m|polegadas|polegada|pulgadas|pulgada|in|centimetros|centimetro|cm)';
+const LEN=new RegExp('(\\d+(?:\\.\\d+)?)(?:\\s*'+UNIT+'\\b)?(?:\\s*(?:e|y|con)?\\s*(meio|medio|media|meia)\\b)?(?:\\s*(?:e|y|con)?\\s*(\\d+(?:\\.\\d+)?)\\s*(polegadas|polegada|pulgadas|pulgada|in)\\b)?');
+function lenFt(str,small){const m=LEN.exec(str);if(!m)return null;let v=parseFloat(m[1]);if(m[3])v+=.5;const u=m[2]||'';let ft;
+  if(/^(pe|pes|pie|pies|ft)$/.test(u))ft=v;else if(/^(m|mts|metro|metros)$/.test(u))ft=v/FT_M;else if(/^(pol|pul|in)/.test(u))ft=v/12;else if(/^(cm|cent)/.test(u))ft=v/30.48;
+  else ft=small?(S.unit==='m'?v/30.48:v/12):(S.unit==='m'?v/FT_M:v);
+  if(m[4])ft+=parseFloat(m[4])/12;return{ft,len:m[0].length,idx:m.index}}
+const after=(n,re)=>{const m=re.exec(n);return m?lenFt(n.slice(m.index+m[0].length)):null};
+function utype(n){return /\bgas\b|oleo|petrol/.test(n)?'gas':/reuso|reutiliz|irrig|riego/.test(n)?'reuso':/agua/.test(n)?'agua':/eletric|electric|energia|luz|forca|alta tens/.test(n)?'elec':/esgoto|alcantarill|drenag|drenaj|pluvial|cloaca/.test(n)?'esgoto':/telecom|fibra|telefon|internet|cabo|cable/.test(n)?'tele':'outro'}
+function command(raw){const j=job(),n=norm(raw);if(!n)return null;
+  if(!j)return{ok:false,x:L('Crie ou abra uma obra primeiro.','Cree o abra una obra primero.')};
+  let m;
+  if(/^(desfazer|desfaz|desfaca|deshacer|deshaz|deshaga)\b/.test(n)){if(!V.undo||V.undo.id!==j.id)return{ok:false,x:L('Nada para desfazer.','Nada para deshacer.')};const o=JSON.parse(V.undo.snap);S.jobs[S.jobs.indexOf(j)]=o;V.undo=null;return{ok:true,x:L('Desfeito.','Deshecho.')}}
+  if(/^(ajuda|ayuda|comandos)\b/.test(n))return{ok:true,x:L('Diga: próxima, profundidade, anotar, rede de, quanto falta, repetir, status, desfazer ou parar.','Diga: siguiente, profundidad, anotar, red de, cuánto falta, repetir, estado, deshacer o parar.')};
+  if(/^(parar|pare|emergencia|alto|stop|detener|detente)\b/.test(n)||n==='para')return halt(j,raw);
+  if(m=/^(anotar|anota|anote|nota|apuntar|apunta|apunte)\b\s*/.exec(n)){const txt=raw.trim().split(/\s+/).slice(1).join(' ').replace(/^[:,\s]+/,'');if(!txt)return{ok:false,x:L('Diga o texto depois de "anotar".','Diga el texto después de "anotar".')};addNote(j,txt,'voz');return{ok:true,x:L('Anotado.','Anotado.')}}
+  if(/^(proxima|proximo|siguiente|avancar|avanzar|avanca|avanza)\b|^(haste|barra) (concluida|pronta|feita|lista|terminada|hecha|ok)\b/.test(n))return step(j,1);
+  if(/^(voltar|volta|volver|vuelve|atras)\b|^(haste|barra) anterior\b/.test(n))return step(j,-1);
+  if(/^(repetir|repete|repita|repite)\b/.test(n))return j.started?{ok:true,x:rodBrief(j,true),show:rodBrief(j)}:{ok:false,x:L('Inicie o modo perfuração.','Inicie el modo perforación.')};
+  if(/^(status|situacao|estado|resumo|resumen)\b/.test(n)){const g=gate(j),bad=g.items.filter(o=>o.k==='bad');return{ok:true,x:g.ok?L('Obra liberada para furar.','Obra liberada para perforar.'):L('Obra não liberada. ','Obra no liberada. ')+bad.map(o=>o.x).join('. ')+'.'}}
+  if(/^(quanto falta|cuanto falta|proxima rede|proxima red|proximo cruzamento|proximo cruce)\b/.test(n)){const s=Math.min(j.bore.len,j.curRod*j.bore.rod),nc=nextCross(j,s);
+    return{ok:true,x:nc?L(`A seguir vem a ${sname(nc.r.u.type)}, daqui a ${sayLen(Math.max(0,nc.at-s))}.`,`Sigue la ${sname(nc.r.u.type)}, en ${sayLen(Math.max(0,nc.at-s))}.`):L('Nenhuma rede cadastrada à frente.','Ninguna red registrada adelante.')}}
+  if(m=/^(profundidade|profundidad|leitura|lectura)\b/.exec(n)){const l=lenFt(n.slice(m[0].length));if(!l)return{ok:false,x:L('Não entendi a profundidade.','No entendí la profundidad.')};return reading(j,l.ft)}
+  if(/^(ponto de (controle|ajuste)|punto de (control|ajuste))\b/.test(n)){const st=after(n,/\b(em|en|no|na|aos|a los|a)\b/),d=after(n,/\b(profundidade|profundidad|fundo|hondo)\b/);if(!st||!d)return{ok:false,x:L('Diga: ponto de ajuste em 40 pés profundidade 6 pés.','Diga: punto de ajuste en 40 pies profundidad 6 pies.')};
+    if(st.ft<=0||st.ft>=j.bore.len||d.ft<=0)return{ok:false,x:L('Esse ponto fica fora do furo.','Ese punto queda fuera de la perforación.')};
+    j.ctrl.push({st:+st.ft.toFixed(1),depth:+d.ft.toFixed(2)});return{ok:true,x:L(`Ponto de ajuste em ${sayLen(st.ft)}, profundidade ${sayLen(d.ft)}.`,`Punto de ajuste en ${sayLen(st.ft)}, profundidad ${sayLen(d.ft)}.`)}}
+  if(/^(rede|red|linha|linea|tubo|tuberia|cano|cabo|cable|duto|ducto)\b/.test(n)){const ty=utype(n),di=/\bdiametro\b/.exec(n);const head=di?n.slice(0,di.index):n;
+    const dp=/\b(profundidade|profundidad|fundo|hondo)\b/.exec(head),stPart=dp?head.slice(0,dp.index):head,st=after(stPart,/\b(em|en|no|na|aos|a los|a)\b(?=\s*\d)/),d=dp?lenFt(head.slice(dp.index+dp[0].length)):null,dm=di?lenFt(n.slice(di.index+8),true):null;
+    if(!st)return{ok:false,x:L('Diga a posição: rede de gás em 40 pés.','Diga la posición: red de gas en 40 pies.')};
+    if(st.ft<0||st.ft>j.bore.len)return{ok:false,x:L('Essa posição fica fora do furo.','Esa posición queda fuera de la perforación.')};
+    j.utils.push({id:uid(),type:ty,kind:'cross',st:+st.ft.toFixed(1),depth:d?+d.ft.toFixed(2):null,diam:dm?+(dm.ft*12).toFixed(1):2,src:'voz',verified:false,note:''});
+    return{ok:true,x:L(`Registrei ${sname(ty)} em ${sayLen(st.ft)}${d?', profundidade '+sayLen(d.ft):', sem profundidade'}. Confirme por sondagem.`,`Registré ${sname(ty)} en ${sayLen(st.ft)}${d?', profundidad '+sayLen(d.ft):', sin profundidad'}. Confirme por sondeo.`)}}
+  if(/^foto\b/.test(n))return{ok:false,x:L('A câmera precisa de um toque. Use o botão Foto.','La cámara necesita un toque. Use el botón Foto.')};
+  return{ok:false,quiet:true,x:L('Não entendi: ','No entendí: ')+raw}}
+function addNote(j,text,src,kind){j.notes.push({t:Date.now(),sim:!!(j.started&&j.train),text,src,kind:kind||'nota',st:j.started?Math.min(j.bore.len,j.curRod*j.bore.rod):null})}
+function halt(j,raw){addNote(j,L('Parada registrada','Parada registrada')+(raw&&norm(raw).split(' ').length>1?': '+raw:''),'voz','parada');
+  return{ok:true,alert:true,x:L('Parada registrada. Pare a máquina e afaste a equipe. Se houver vazamento de gás ou risco, ligue 911. Avise a concessionária e o Sunshine 811.','Parada registrada. Detenga la máquina y aleje al equipo. Si hay fuga de gas o riesgo, llame al 911. Avise a la empresa y a Sunshine 811.')}}
+function step(j,d){if(!j.started)return{ok:false,x:L('Inicie o modo perfuração.','Inicie el modo perforación.')};const n=rods(j).length;
+  if(d>0&&j.curRod>=n)return{ok:true,x:rodBrief(j,true),show:rodBrief(j)};
+  j.curRod=Math.max(0,Math.min(n,j.curRod+d));return{ok:true,x:rodBrief(j,true),show:rodBrief(j)}}
+function reading(j,ft){if(!j.started)return{ok:false,x:L('Inicie o modo perfuração para registrar leituras.','Inicie el modo perforación para registrar lecturas.')};
+  const rd=rods(j),r=rd[Math.min(j.curRod,rd.length-1)],st=r.s1,dev=ft-r.depth,rR=j.bore.reamer/24,cl=j.bore.clear/12;
+  const risk=analyze(j).some(a=>a.u.depth!=null&&a.u.kind!=='par'&&Math.abs(a.u.st-st)<=j.bore.rod&&Math.abs(ft-(a.u.depth+(a.u.diam||0)/24))-(a.u.diam||0)/24-rR<cl);
+  j.log.push({t:Date.now(),sim:!!j.train,rod:r.n,st,depth:+ft.toFixed(2),dev:+dev.toFixed(2),risk});
+  let x=L(`Registrei ${sayLen(ft)} na haste ${r.n}.`,`Registré ${sayLen(ft)} en la barra ${r.n}.`);
+  if(Math.abs(dev)>=.5)x+=' '+L(`Está ${sayLen(Math.abs(dev))} ${dev>0?'mais fundo':'mais raso'} que o plano.`,`Está ${sayLen(Math.abs(dev))} ${dev>0?'más hondo':'menos hondo'} que el plan.`);else x+=' '+L('Dentro do plano.','Dentro del plan.');
+  if(risk)x+=' '+L('Atenção: com essa profundidade a folga até uma rede próxima fica abaixo do mínimo. Pare e confira.','Atención: con esa profundidad la holgura hasta una red cercana queda bajo el mínimo. Pare y verifique.');
+  return{ok:true,x,alert:risk}}
+
+const V={on:false,rec:null,speaking:false,dict:null,tts:null,undo:null};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micUI(){const b=$('mic');if(!b)return;b.setAttribute('aria-pressed',V.on);b.setAttribute('aria-label',V.on?L('Parar de ouvir','Dejar de escuchar'):L('Ouvir comandos','Escuchar comandos'))}
+function showHeard(a,b,bad){const h=$('heard');h.innerHTML='<small>'+esc(a)+'</small>'+esc(b||'');h.classList.add('show');h.classList.toggle('bad',!!bad);clearTimeout(showHeard.t);showHeard.t=setTimeout(()=>h.classList.remove('show'),bad?15000:9000)}
+function talk(v){V.speaking=v;const b=$('mic');b&&b.classList.toggle('talk',v&&V.on)}
+function speak(x){if(S.mute||!x)return;
+  if(V.tts){talk(true);V.tts.speak(x,{language:S.lang==='es'?'es':'pt-BR'}).catch(()=>{}).then(()=>setTimeout(()=>talk(false),400));return}
+  try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=S.lang==='es'?'es-US':'pt-BR';u.rate=1;talk(true);u.onend=u.onerror=()=>setTimeout(()=>talk(false),400);speechSynthesis.speak(u);setTimeout(()=>{if(!speechSynthesis.speaking)talk(false)},1500);clearTimeout(speak.t);speak.t=setTimeout(()=>talk(false),Math.min(20000,2000+x.length*90))}catch(e){talk(false)}}
+function heard(text,typed){if(!text||!text.trim())return;if(V.speaking&&!typed)return;const j0=job(),snap=j0?JSON.stringify(j0):null,und=/^(desf|desh)/.test(norm(text));const r=command(text);if(!r)return;if(r.ok&&snap&&!und&&JSON.stringify(job())!==snap)V.undo={id:j0.id,snap};
+  showHeard('“'+text.trim()+'”',r.show||r.x,r.alert||!r.ok);if(r.ok){save();render()}if(!r.quiet)speak(r.x);return r}
+function micToggle(){
+  if(V.on){V.on=false;try{V.dict?V.dict.stop():V.rec&&V.rec.stop()}catch(e){}micUI();return}
+  if(V.dict){showHeard(L('Ouvindo…','Escuchando…'),L('Diga um comando. Toque no microfone para parar.','Diga un comando. Toque el micrófono para parar.'));V.dict.start().catch(e=>{V.on=false;micUI();toast(L('Microfone não autorizado. Use o campo de comando.','Micrófono no autorizado. Use el campo de comando.'))});V.on=true;micUI();return}
+  if(!SR){toast(L('Este navegador não reconhece voz. Use o Chrome ou digite o comando na aba Furar.','Este navegador no reconoce voz. Use Chrome o escriba el comando en la pestaña Perforar.'));return}
+  try{const rec=new SR();V.rec=rec;rec.lang=S.lang==='es'?'es-US':'pt-BR';rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)heard(t);else if(!V.speaking)showHeard(t,'')}};
+    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){V.on=false;micUI();toast(L('Microfone bloqueado. Libere a permissão ou digite o comando.','Micrófono bloqueado. Autorice el permiso o escriba el comando.'))}};
+    rec.onend=()=>{if(V.on)setTimeout(()=>{try{rec.start()}catch(e){}},250);else micUI()};
+    rec.start();V.on=true;micUI();showHeard(L('Ouvindo…','Escuchando…'),L('Diga um comando. Toque no microfone para parar.','Diga un comando. Toque el micrófono para parar.'))}catch(e){V.on=false;micUI()}}
+
+/* ================= Consultas públicas ao vivo ================= */
+async function getJSON(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+async function query(j,kind){if(j.lat==null||j.lon==null){toast(L('Informe latitude e longitude na aba Obra.','Ingrese latitud y longitud en la pestaña Obra.'));return}
+  const id=kind,pt=encodeURIComponent(j.lon+','+j.lat);j.res=j.res||{};j.res[id]=esc(L('Consultando…','Consultando…'));render();
+  try{let html='';
+    if(kind==='oc'){const base='https://ocgis4.ocfl.net/arcgis/rest/services/AGOL_Open_Data/MapServer/',q='/query?geometry='+pt+'&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json';
+      const [w,s]=await Promise.all([getJSON(base+'60'+q),getJSON(base+'61'+q)]);
+      const row=(lab,d,ty)=>{const a=d&&d.features&&d.features[0]&&d.features[0].attributes;if(!a)return `<span>${esc(lab)}: ${esc(L('fora da área mapeada','fuera del área mapeada'))}</span>`;const nm=a.SERVEDBY||a.ServedBy||Object.values(a).find(v=>typeof v==='string')||'?';
+        return `<span>${esc(lab)}: <b>${esc(nm)}</b>${a.PHONE?' · '+esc(a.PHONE):''}</span><button type="button" class="btn sm" data-act="addmemberq" data-n="${esc(nm)}" data-t="${ty}">${esc(L('Adicionar às concessionárias','Agregar a las empresas'))}</button>`};
+      html=row(L('Água','Agua'),w,'agua')+row(L('Esgoto','Alcantarillado'),s,'esgoto')}
+    else{const u='https://gis.fdot.gov/arcgis/rest/services/FDOT_OSP_Permits/FeatureServer/5/query?where=1%3D1&geometry='+pt+'&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&distance=150&units=esriSRUnit_Meter&outFields=PermitNumber,PermitType,Status,StateRoad,Description,PermitteeName&returnGeometry=false&resultRecordCount=20&f=json';
+      const d=await getJSON(u),fs=(d.features||[]).map(f=>f.attributes);
+      html=fs.length?fs.map(a=>`<span><b>${esc(a.PermitteeName||'?')}</b> · ${esc(a.PermitType||'')} · ${esc(a.Status||'')}${a.StateRoad?' · SR '+esc(a.StateRoad):''}<br>${esc(a.PermitNumber||'')} ${esc((a.Description||'').slice(0,140))}</span>`).join(''):`<span>${esc(L('Nenhuma licença do FDOT num raio de 150 m.','Ningún permiso del FDOT en un radio de 150 m.'))}</span>`}
+    j.res[id]=html;j.src[id]=true}
+  catch(e){j.res[id]=esc(L('Não deu para consultar daqui. Tente de novo com internet, ou abra a fonte pelo navegador.','No se pudo consultar desde aquí. Intente de nuevo con internet, o abra la fuente en el navegador.'))}
+  save();render()}
+
+/* ================= Formulários ================= */
+function utilSheet(j,i){const u=i!=null?j.utils[i]:{type:'gas',kind:'cross',st:null,st2:null,offset:null,depth:null,diam:2,src:'m811',verified:false,note:''};let ty=u.type,kind=u.kind||'cross';
+  const body=()=>`<h2>${i!=null?L('Editar rede','Editar red'):L('Adicionar rede','Agregar red')}</h2>
+    <div class="types" role="group" aria-label="${L('Tipo','Tipo')}">${Object.keys(TYPES).map(k=>`<button type="button" data-ty="${k}" aria-pressed="${k===ty}"><span class="sw" style="--c:${TYPES[k].c}"></span>${esc(tname(k))}</button>`).join('')}</div>
+    <div class="seg" style="border-color:var(--line);align-self:flex-start"><button type="button" data-kind="cross" aria-pressed="${kind==='cross'}" style="color:var(--ink)">${L('Cruza o furo','Cruza la perforación')}</button><button type="button" data-kind="par" aria-pressed="${kind==='par'}" style="color:var(--ink)">${L('Corre paralela','Corre paralela')}</button></div>
+    <div class="grid2">${fld((kind==='par'?L('Começa em','Empieza en'):L('Posição a partir da entrada','Posición desde la entrada'))+' ('+uS()+')','st',inS(u.st))}
+    ${kind==='par'?fld(L('Termina em','Termina en')+' ('+uS()+')','st2',inS(u.st2))+fld(L('Afastamento lateral','Separación lateral')+' ('+uS()+')','offset',inS(u.offset)):''}
+    ${fld(L('Profundidade até o topo (vazio = não sei)','Profundidad hasta el tope (vacío = no sé)')+' ('+uS()+')','depth',inS(u.depth))}${fld(L('Diâmetro','Diámetro')+' ('+uI()+')','diam',inI(u.diam))}</div>
+    <label class="f">${L('De onde veio a informação','De dónde vino la información')}<select id="f-src" name="src">${Object.keys(SRC).map(k=>`<option value="${k}"${k===u.src?' selected':''}>${SRC[k][S.lang==='es'?1:0]}</option>`).join('')}</select></label>
+    <label class="f" style="flex-direction:row;align-items:center;gap:10px;font-size:16px;color:var(--ink)"><input type="checkbox" id="f-ver" name="ver" ${u.verified?'checked':''} style="width:30px;height:30px;min-height:0;flex:0 0 30px">${L('Exposta por sondagem e medida no local','Expuesta por sondeo y medida en el sitio')}</label>
+    ${fld(L('Observação','Observación'),'note',u.note||'','')}
+    <div class="row"><button type="button" class="btn ghost" data-act="close">${L('Cancelar','Cancelar')}</button><button type="submit" class="btn pri">${L('Salvar','Guardar')}</button></div>`;
+  const open=()=>{sheet(body(),fd=>{const st=toFt(fd.get('st'));if(st==null){toast(L('Informe a posição.','Ingrese la posición.'));return false}
+      const o={id:u.id||uid(),type:ty,kind,st,depth:toFt(fd.get('depth')),diam:toIn(fd.get('diam'))||0,src:fd.get('src'),verified:!!fd.get('ver'),note:fd.get('note')||''};
+      if(kind==='par'){o.st2=toFt(fd.get('st2'));o.offset=toFt(fd.get('offset'))||0;if(o.st2==null){toast(L('Informe onde a rede termina.','Ingrese dónde termina la red.'));return false}}
+      if(o.verified&&o.depth==null){toast(L('Sondagem exige a profundidade medida.','El sondeo exige la profundidad medida.'));return false}
+      if(i!=null)j.utils[i]=o;else j.utils.push(o);save();render()});
+    const f=$('sheet').firstChild;f.addEventListener('click',e=>{const b=e.target.closest('[data-ty],[data-kind]');if(!b)return;const fd=new FormData(f);['st','st2','offset','depth','diam'].forEach(k=>{if(fd.has(k)){const v=fd.get(k);u[k]=k==='diam'?toIn(v):toFt(v)}});u.src=fd.get('src');u.verified=!!fd.get('ver');u.note=fd.get('note');
+      if(b.dataset.ty)ty=b.dataset.ty;else kind=b.dataset.kind;open()})};open()}
+function memberSheet(j){let ty='elec';const open=nm=>{sheet(`<h2>${L('Adicionar concessionária','Agregar empresa')}</h2>${fld(L('Nome como está no ticket','Nombre como está en el ticket'),'name',nm||'','')}
+  <div class="types">${Object.keys(TYPES).map(k=>`<button type="button" data-ty="${k}" aria-pressed="${k===ty}"><span class="sw" style="--c:${TYPES[k].c}"></span>${esc(tname(k))}</button>`).join('')}</div>
+  <div class="row"><button type="button" class="btn ghost" data-act="close">${L('Cancelar','Cancelar')}</button><button type="submit" class="btn pri">${L('Salvar','Guardar')}</button></div>`,fd=>{const n=(fd.get('name')||'').trim();if(!n){toast(L('Informe o nome.','Ingrese el nombre.'));return false}j.members.push({id:uid(),name:n,type:ty,status:'pend'});save();render()});
+  $('sheet').firstChild.addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(b){ty=b.dataset.ty;open(new FormData($('sheet').firstChild).get('name'))}})};open('')}
+function confirmSheet(msg,yes,fn){sheet(`<h2>${esc(msg)}</h2><div class="row"><button type="button" class="btn ghost" data-act="close">${L('Cancelar','Cancelar')}</button><button type="submit" class="btn bad">${esc(yes)}</button></div>`,()=>{fn();save();render()})}
+function exampleJob(){const j=newJob(L('Exemplo · S Orange Ave × E Pine St','Ejemplo · S Orange Ave × E Pine St'));j.demo=true;j.addr='S Orange Ave, Orlando, FL';j.lat=28.5411;j.lon=-81.3790;
+  const d=new Date();d.setDate(d.getDate()-6);j.ticket={num:'EXEMPLO-0001',date:iso(d)};
+  j.members=[['OUC · Orlando Utilities Commission','elec','marked'],['TECO Peoples Gas','gas','marked'],['City of Orlando · Water Reclamation','esgoto','marked'],['Charter / Spectrum','tele','clear'],['AT&T Florida','tele','pend']].map(m=>({id:uid(),name:m[0],type:m[1],status:m[2]}));
+  j.bore=Object.assign(j.bore,{len:180,depth:4});
+  j.utils=[{id:uid(),type:'gas',kind:'cross',st:35,depth:3,diam:2,src:'sond',verified:true,note:''},{id:uid(),type:'agua',kind:'cross',st:72,depth:4.5,diam:8,src:'sond',verified:true,note:''},
+    {id:uid(),type:'elec',kind:'cross',st:110,depth:null,diam:4,src:'m811',verified:false,note:L('Marca vermelha no meio-fio','Marca roja en el cordón')},
+    {id:uid(),type:'esgoto',kind:'cross',st:150,depth:9,diam:10,src:'pub',verified:false,note:L('Portal da City of Orlando','Portal de City of Orlando')},
+    {id:uid(),type:'tele',kind:'par',st:120,st2:170,offset:3,depth:2.5,diam:2,src:'m811',verified:false,note:''}];
+  return j}
+
+/* ================= Eventos ================= */
+function setPath(o,p,v){const k=p.split('.');while(k.length>1)o=o[k.shift()];o[k[0]]=v}
+document.addEventListener('change',e=>{const el=e.target,j=job();
+  if(el.id==='jobsel'){if(el.value==='+'){act('newjob')}else{S.cur=el.value||null;save();render()}return}
+  if(el.id==='cam'){const f=el.files&&el.files[0];el.value='';if(!f||!j)return;shrink(f).then(d=>{const id=uid();putPhoto(id,d);const p={id,t:Date.now(),st:j.started?Math.min(j.bore.len,j.curRod*j.bore.rod):null,cap:''};j.photos.push(p);save();
+      sheet(`<h2>${L('Legenda da foto','Leyenda de la foto')}</h2>${fld(L('O que a foto mostra','Qué muestra la foto'),'cap','','')}${fld(L('Posição no furo','Posición en la perforación')+' ('+uS()+')','st',inS(p.st))}<div class="row"><button type="submit" class="btn pri">${L('Salvar','Guardar')}</button></div>`,fd=>{p.cap=fd.get('cap')||'';p.st=toFt(fd.get('st'));save();render()});render()}).catch(()=>toast(L('Não consegui ler a imagem.','No pude leer la imagen.')));return}
+  if(el.id==='imp'){const f=el.files&&el.files[0];el.value='';if(!f)return;f.text().then(x=>{const o=JSON.parse(x);if(!o||!o.bore||!Array.isArray(o.utils))throw 0;const n=Object.assign(newJob(''),o,{id:uid()});S.jobs.push(n);S.cur=n.id;save();render();toast(L('Obra importada.','Obra importada.'))}).catch(()=>toast(L('Arquivo inválido.','Archivo inválido.')));return}
+  if(el.dataset.f&&j){const k=el.dataset.k;let v=el.value;
+    if(k==='num'){v=num(v);if(el.dataset.f==='lat'||el.dataset.f==='lon'){}else if(v==null||v<=0){toast(L('Valor inválido.','Valor inválido.'));render();return}}
+    if(k==='st'){v=toFt(v);if(v==null||v<=0){toast(L('Valor inválido.','Valor inválido.'));render();return}}
+    if(k==='in'){v=toIn(v);if(v==null||v<0){toast(L('Valor inválido.','Valor inválido.'));render();return}}
+    setPath(j,el.dataset.f,v);if(/^bore\.(len|rod)/.test(el.dataset.f))j.curRod=Math.min(j.curRod,rods(j).length);save();render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cmdtxt'){e.preventDefault();act('cmd')}if(e.key==='Escape'&&$('sheet').classList.contains('show'))closeSheet()});
+document.addEventListener('click',e=>{if(e.target.id==='sheet'){closeSheet();return}const b=e.target.closest('[data-act]');if(b)act(b.dataset.act,b)});
+function act(a,b){const j=job(),v=b&&b.dataset.v,i=b&&b.dataset.i!=null?+b.dataset.i:null;
+  switch(a){
+  case 'close':closeSheet();return;
+  case 'instalar':if(instalar){instalar.prompt();instalar.userChoice.finally(()=>{instalar=null;render()})}return;
+  case 'lang':S.lang=v;if(V.on)micToggle();$('heard').classList.remove('show');break;
+  case 'unit':S.unit=v;break;
+  case 'zoom':S.zoom=!S.zoom;break;
+  case 'mute':S.mute=!S.mute;if(S.mute){try{speechSynthesis.cancel();V.tts&&V.tts.stop()}catch(e){}}break;
+  case 'tab':S.tab=v;$('main').scrollTop=0;break;
+  case 'mic':micToggle();return;
+  case 'newjob':sheet(`<h2>${L('Nova obra','Nueva obra')}</h2>${fld(L('Nome da obra','Nombre de la obra'),'name','','')}<div class="row"><button type="button" class="btn ghost" data-act="close">${L('Cancelar','Cancelar')}</button><button type="submit" class="btn pri">${L('Criar','Crear')}</button></div>`,fd=>{const n=newJob((fd.get('name')||'').trim()||L('Obra ','Obra ')+(S.jobs.length+1));S.jobs.push(n);S.cur=n.id;S.tab='obra';save();render()});render();return;
+  case 'example':{const n=exampleJob();S.jobs.push(n);S.cur=n.id;S.tab='obra';break}
+  case 'deljob':confirmSheet(L('Excluir esta obra e tudo o que foi registrado nela?','¿Eliminar esta obra y todo lo registrado en ella?'),L('Excluir','Eliminar'),()=>{j.photos.forEach(p=>delPhoto(p.id));S.jobs=S.jobs.filter(x=>x.id!==j.id);S.cur=S.jobs[0]?S.jobs[0].id:null});return;
+  case 'gps':if(!navigator.geolocation){toast(L('GPS indisponível neste aparelho.','GPS no disponible en este equipo.'));return}
+    navigator.geolocation.getCurrentPosition(p=>{j.lat=+p.coords.latitude.toFixed(6);j.lon=+p.coords.longitude.toFixed(6);save();render();toast(L('Posição registrada.','Posición registrada.'))},()=>toast(L('Não deu para ler o GPS aqui. Digite latitude e longitude.','No se pudo leer el GPS aquí. Escriba latitud y longitud.')),{enableHighAccuracy:true,timeout:10000});return;
+  case 'addmember':memberSheet(j);return;
+  case 'addmemberq':if(!j.members.some(m=>m.name===b.dataset.n))j.members.push({id:uid(),name:b.dataset.n,type:b.dataset.t,status:'pend'});toast(L('Adicionada. Confira se ela está no ticket.','Agregada. Verifique que esté en el ticket.'));break;
+  case 'mst':j.members[i].status=j.members[i].status===v?'pend':v;break;
+  case 'delmember':confirmSheet(L('Excluir ','¿Eliminar ')+j.members[i].name+'?',L('Excluir','Eliminar'),()=>j.members.splice(i,1));return;
+  case 'src':j.src[v]=!j.src[v];break;
+  case 'query':query(j,v);return;
+  case 'addutil':utilSheet(j,null);return;
+  case 'editutil':utilSheet(j,i);return;
+  case 'verify':{const u=j.utils[i];sheet(`<h2>${L('Registrar sondagem','Registrar sondeo')}</h2><p class="sub">${esc(tname(u.type))} · ${fmtS(u.st)}</p>${fld(L('Profundidade medida até o topo da rede','Profundidad medida hasta el tope de la red')+' ('+uS()+')','depth',inS(u.depth))}${fld(L('Diâmetro medido','Diámetro medido')+' ('+uI()+')','diam',inI(u.diam))}
+      <div class="row"><button type="button" class="btn ghost" data-act="close">${L('Cancelar','Cancelar')}</button><button type="submit" class="btn pri">${L('Confirmar sondagem','Confirmar sondeo')}</button></div>`,fd=>{const d=toFt(fd.get('depth'));if(d==null||d<=0){toast(L('Informe a profundidade medida.','Ingrese la profundidad medida.'));return false}
+      const dm=toIn(fd.get('diam'))||u.diam||0;u.diam=dm;u.depth=+d.toFixed(2);u.verified=true;u.src='sond';save();render();toast(L('Sondagem registrada. Tire uma foto da rede exposta.','Sondeo registrado. Tome una foto de la red expuesta.'))});return}
+  case 'delutil':confirmSheet(L('Excluir esta rede?','¿Eliminar esta red?'),L('Excluir','Eliminar'),()=>j.utils.splice(i,1));return;
+  case 'suggest':{const n=suggest(j),left=analyze(j).filter(r=>r.st==='conf').length;const sh=rods(j).some(r=>r.sharp);toast(left?L('Ajustei o que deu. Ainda há conflito: reveja o trajeto.','Ajusté lo posible. Aún hay conflicto: revise el trayecto.'):sh?L('Conflito resolvido, mas a curva ficou apertada. Veja o aviso.','Conflicto resuelto, pero la curva quedó cerrada. Vea el aviso.'):L('Plano ajustado sem conflito.','Plan ajustado sin conflicto.'));break}
+  case 'clearctrl':j.ctrl=[];break;
+  case 'addctrl':sheet(`<h2>${L('Ponto de ajuste','Punto de ajuste')}</h2><p class="sub">${L('Obriga o furo a passar por uma profundidade em certa posição.','Obliga a la perforación a pasar por una profundidad en cierta posición.')}</p><div class="grid2">${fld(L('Posição','Posición')+' ('+uS()+')','st','')}${fld(L('Profundidade','Profundidad')+' ('+uS()+')','depth','')}</div>
+      <div class="row"><button type="button" class="btn ghost" data-act="close">${L('Cancelar','Cancelar')}</button><button type="submit" class="btn pri">${L('Salvar','Guardar')}</button></div>`,fd=>{const s=toFt(fd.get('st')),d=toFt(fd.get('depth'));if(s==null||d==null||s<=0||s>=j.bore.len||d<=0){toast(L('Posição dentro do furo e profundidade maior que zero.','Posición dentro de la perforación y profundidad mayor que cero.'));return false}j.ctrl.push({st:s,depth:d});save();render()});return;
+  case 'start':j.started=true;j.train=v==='1';if(j.train)j.curRod=0;j.curRod=Math.min(j.curRod,rods(j).length);save();render();{const x=rodBrief(j,true);showHeard(L('Modo perfuração','Modo perforación'),rodBrief(j));speak(x)}return;
+  case 'endrill':j.started=false;if(j.train){j.log=j.log.filter(x=>!x.sim);j.notes=j.notes.filter(x=>!x.sim);j.curRod=0;j.train=false;toast(L('Simulação encerrada. Leituras e notas do treino foram descartadas.','Simulación terminada. Las lecturas y notas de la práctica se descartaron.'))}break;
+  case 'next':heard(L('próxima','siguiente'),true);return;
+  case 'prev':heard(L('voltar','volver'),true);return;
+  case 'repeat':heard('repetir',true);return;
+  case 'undo':heard(L('desfazer','deshacer'),true);return;
+  case 'halt':{const r=halt(j,'');save();render();showHeard(L('PARADA','PARADA'),r.x,true);speak(r.x);return}
+  case 'read':sheet(`<h2>${L('Leitura do localizador','Lectura del localizador')}</h2>${fld(L('Profundidade lida','Profundidad leída')+' ('+uS()+')','depth','')}<div class="row"><button type="button" class="btn ghost" data-act="close">${L('Cancelar','Cancelar')}</button><button type="submit" class="btn pri">${L('Registrar','Registrar')}</button></div>`,fd=>{const d=toFt(fd.get('depth'));if(d==null||d<0){toast(L('Informe a profundidade.','Ingrese la profundidad.'));return false}const r=reading(j,d);save();render();showHeard(L('Leitura','Lectura'),r.x,r.alert);speak(r.x)});return;
+  case 'note':sheet(`<h2>${L('Nota','Nota')}</h2><label class="f">${L('Texto','Texto')}<textarea id="f-text" name="text"></textarea></label><div class="row"><button type="button" class="btn ghost" data-act="close">${L('Cancelar','Cancelar')}</button><button type="submit" class="btn pri">${L('Salvar','Guardar')}</button></div>`,fd=>{const x=(fd.get('text')||'').trim();if(!x)return false;addNote(j,x,'texto');save();render()});return;
+  case 'shot':$('cam').click();return;
+  case 'delphoto':confirmSheet(L('Excluir esta foto?','¿Eliminar esta foto?'),L('Excluir','Eliminar'),()=>{delPhoto(j.photos[i].id);j.photos.splice(i,1)});return;
+  case 'cmd':{const el=$('cmdtxt');if(el&&el.value.trim()){const r=heard(el.value,true);const n=$('cmdtxt');if(n){n.value='';}}return}
+  case 'copyrep':{const x=report(j);(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>toast(L('Relatório copiado.','Informe copiado.'))).catch(()=>sheet(`<h2>${L('Relatório','Informe')}</h2><label class="f">${L('Selecione e copie','Seleccione y copie')}<textarea id="f-rep" style="min-height:300px;font-size:14px" readonly>${esc(x)}</textarea></label><div class="row"><button type="button" class="btn" data-act="close">${L('Fechar','Cerrar')}</button></div>`,()=>{}));return}
+  case 'dlrep':dl((j.name||'furo').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'-relatorio.txt',report(j),'text/plain');return;
+  case 'expjson':dl((j.name||'furo').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.json',JSON.stringify(j,null,1),'application/json');return;
+  case 'impjson':$('imp').click();return;
+  default:return}
+  save();render()}
+function dl(name,text,type){
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast(L('Arquivo gerado: ','Archivo generado: ')+name)}catch(e){toast(L('Não deu para baixar aqui. Use Copiar relatório.','No se pudo descargar aquí. Use Copiar informe.'))}}
+
+/* ================= Início ================= */
+function boot(d){load();if(d&&Array.isArray(d.jobs)&&d.jobs.length)S=Object.assign(S,d);if(!job())S.cur=S.jobs[0]?S.jobs[0].id:null;micUI();render()}
+window.__fs={get S(){return S},report,heard,command,norm,lenFt,analyze,rods,gate,ticket,job,suggest,depthAt};
+boot(null);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalar=e;render()});
+addEventListener('online',render);addEventListener('offline',render);
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
